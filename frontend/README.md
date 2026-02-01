@@ -1,4 +1,4 @@
-![Kanteen logo](https://github.com/nicolabaesso/Kanteen/blob/master/frontend/src/assets/images/logo-light.png?raw=true "Kanteen logo")
+
 
 ## Vue 3 + TypeScript + Vite
 
