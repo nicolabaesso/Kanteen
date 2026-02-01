@@ -1,21 +1,29 @@
 <script lang="ts" setup>
-import HelloWorld from './components/HelloWorld.vue'</script>
+import MainMenu from './components/MainMenu.vue'</script>
 
-<template>
-  <img id="logo" alt="Wails logo" src="./assets/images/logo-universal.png"/>
-  <HelloWorld/>
+<template class="flex-container">
+  <div id="logo" alt="Kanteen logo"></div>
+  <MainMenu/>
 </template>
 
 <style>
+.flex-container{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 #logo {
-  display: block;
-  width: 50%;
-  height: 50%;
-  margin: auto;
-  padding: 10% 0 0;
-  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-content: center;
+  align-self: center;
+  justify-content: center;
+  width: 100%;
+  height: 30%;
+  background-image: url("./assets/images/logo-light.png");
   background-repeat: no-repeat;
-  background-size: 100% 100%;
-  background-origin: content-box;
+  background-size: 50%;
+  background-position: center;
 }
 </style>
