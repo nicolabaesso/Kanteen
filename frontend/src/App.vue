@@ -21,7 +21,7 @@ import MainMenu from './components/MainMenu.vue'</script>
   justify-content: center;
   width: 100%;
   height: 30%;
-  background-image: url("./assets/images/logo-light.png");
+  background-image: url("./assets/images/logo.png");
   background-repeat: no-repeat;
   background-size: 50%;
   background-position: center;
