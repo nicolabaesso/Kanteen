@@ -3,6 +3,8 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
+	"path/filepath"
 )
 
 // App struct
@@ -24,4 +26,27 @@ func (a *App) startup(ctx context.Context) {
 // Greet returns a greeting for the given name
 func (a *App) Greet(name string) string {
 	return fmt.Sprintf("Hello %s, It's show time!", name)
+}
+
+// CheckCanteenFile tells if there is the Canteen File
+func (a *App) CheckCanteenFile() bool {
+	path, pathErr := os.UserHomeDir()
+	if pathErr != nil {
+		fmt.Print("Error while reading user home dir\n")
+		return false
+	}
+	fmt.Print(`User home dir:` + path)
+	dirname, folderErr := os.ReadDir(filepath.Join(path, ".kanteen"))
+	if folderErr != nil {
+		fmt.Print("Kanteen folder does not exist\n")
+		return false
+	}
+	found := false
+	for i := 0; i < len(dirname) && !found; i++ {
+		if dirname[i].Name() == "default.knt" {
+			fmt.Print("Found kanteen file!\n")
+			found = true
+		}
+	}
+	return found
 }

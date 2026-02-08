@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import {reactive} from 'vue'
-import {Greet} from '../../wailsjs/go/main/App'
+import {Greet, CheckCanteenFile} from '../../wailsjs/go/main/App'
+
+let isCanteenFilePresent: boolean = false;
 
 const data = reactive({
   name: "",
@@ -11,6 +13,9 @@ function greet() {
   
   Greet(data.name).then(result => {
     data.resultText = result
+  });
+  CheckCanteenFile().then(result => {
+    isCanteenFilePresent=result
   })
 }
 
@@ -28,6 +33,13 @@ function greet() {
     <div id="input" class="input-box">
       <input id="name" v-model="data.name" autocomplete="off" class="input" type="text"/>
       <button class="btn" @click="greet">Greet</button>
+    </div>
+    <div v-if="isCanteenFilePresent">
+      <h2>Cantina disponibile!</h2>
+    </div>
+    <div v-else>
+      <h2>Nessuna cantina disponibile!</h2>
+      <button class="btn">Crea cantina</button>
     </div>
   </main>
 </template>
