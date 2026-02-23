@@ -1,22 +1,15 @@
 <script lang="ts" setup>
-import {reactive} from 'vue'
-import {Greet, CheckCanteenFile} from '../../wailsjs/go/main/App'
+import {onBeforeMount} from 'vue'
+import {CheckCanteenFile} from '../../wailsjs/go/main/App'
 
 let isCanteenFilePresent: boolean = false;
 
-const data = reactive({
-  name: "",
-  resultText: "Please enter your name below 👇",
+onBeforeMount(async ()=>{
+  isCanteenFilePresent = await CheckCanteenFile();
 })
 
-function greet() {
-  
-  Greet(data.name).then(result => {
-    data.resultText = result
-  });
-  CheckCanteenFile().then(result => {
-    isCanteenFilePresent=result
-  })
+const goToCanteen = ()=>{
+  console.log('Move to create canteen component');
 }
 
 </script>
@@ -26,20 +19,13 @@ function greet() {
     <div id="menuHeader">
       <h1>Kanteen</h1>
     </div>
-    <div id="selection">
-      <p>WIP</p>
-    </div>
-    <div id="result" class="result">{{ data.resultText }}</div>
-    <div id="input" class="input-box">
-      <input id="name" v-model="data.name" autocomplete="off" class="input" type="text"/>
-      <button class="btn" @click="greet">Greet</button>
-    </div>
     <div v-if="isCanteenFilePresent">
       <h2>Cantina disponibile!</h2>
     </div>
     <div v-else>
       <h2>Nessuna cantina disponibile!</h2>
-      <button class="btn">Crea cantina</button>
+      <button class="btn" v-on:click="goToCanteen()"><RouterLink class="btn" to="/new-canteen">Crea cantina</RouterLink></button>
+      
     </div>
   </main>
 </template>

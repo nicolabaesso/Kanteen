@@ -1,9 +1,25 @@
 <script lang="ts" setup>
-import MainMenu from './components/MainMenu.vue'</script>
+import MainMenu from './components/MainMenu.vue';
+import CreateCanteen from './components/CreateCanteen.vue';
+
+
+import { createMemoryHistory, createRouter } from 'vue-router'
+
+
+const routes = [
+  { path: '/', component: MainMenu },
+  { path: '/new-canteen', component: CreateCanteen },
+]
+
+const router = createRouter({
+  history: createMemoryHistory(),
+  routes,
+})
+</script>
 
 <template class="flex-container">
   <div id="logo" alt="Kanteen logo"></div>
-  <MainMenu/>
+  <router-view></router-view>
 </template>
 
 <style>
