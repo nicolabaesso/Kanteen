@@ -34,6 +34,17 @@ const kanteenLara = definePreset(Lara,{
             700: '#620e33',
             800: '#35081c'
         },
+        secondary: {
+            50: '#fadbe9',
+            100: '#fdedd1',
+            200: '#fce4b8',
+            300: '#facc7b',
+            400: '#f8b53d', // This is usually the main 'Action' color
+            500: '#ed9b09',
+            600: '#af7306',
+            700: '#724a04',
+            800: '#342202'
+        },
         colorScheme: {
             light: {
                 primary: {
@@ -48,6 +59,20 @@ const kanteenLara = definePreset(Lara,{
                     color: '{primary.700}',
                     focusColor: '{primary.800}'
                 }
+            },
+            dark:{
+                primary: {
+                    color: '{secondary.400}',
+                    inverseColor: '#f8b53d',
+                    hoverColor: '{secondary.600}',
+                    activeColor: '{secondary.800}'
+                },
+                highlight: {
+                    background: '{secondary.50}',
+                    focusBackground: '{secondary.100}',
+                    color: '{secondary.700}',
+                    focusColor: '{secondary.800}'
+                }
             }
         }
     }
@@ -57,7 +82,7 @@ createApp(App).use(router).use(PrimeVue,{
   theme:{
     preset: kanteenLara,
     options:{
-      darkModeSelector: '.my-app-dark'
+      darkModeSelector: '.dark'
     }
   }
 }).mount('#app')
