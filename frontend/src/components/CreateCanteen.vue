@@ -5,6 +5,10 @@
 
 <template>
   <h1>Pollo fritto</h1>
+  <form>
+    
+  </form>
+  <button class="btn"><RouterLink class="btn" to="/">Annulla e ritorna alla pagina principale</RouterLink></button>
 </template>
 
 <style scoped>

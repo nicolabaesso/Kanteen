@@ -1,16 +1,13 @@
 <script lang="ts" setup>
 import {onBeforeMount} from 'vue'
 import {CheckCanteenFile} from '../../wailsjs/go/main/App'
+import { Button } from 'primevue';
 
 let isCanteenFilePresent: boolean = false;
 
 onBeforeMount(async ()=>{
   isCanteenFilePresent = await CheckCanteenFile();
 })
-
-const goToCanteen = ()=>{
-  console.log('Move to create canteen component');
-}
 
 </script>
 
@@ -24,8 +21,7 @@ const goToCanteen = ()=>{
     </div>
     <div v-else>
       <h2>Nessuna cantina disponibile!</h2>
-      <button class="btn" v-on:click="goToCanteen()"><RouterLink class="btn" to="/new-canteen">Crea cantina</RouterLink></button>
-      
+      <RouterLink to="/new-canteen"><Button label="Crea cantina"></Button></RouterLink>
     </div>
   </main>
 </template>
