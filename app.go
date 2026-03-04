@@ -50,3 +50,31 @@ func (a *App) CheckCanteenFile() bool {
 	}
 	return found
 }
+
+func (a *App) CreateNewCanteenFile(newCanteenData []byte) bool {
+	path, pathErr := os.UserHomeDir()
+	if pathErr != nil {
+		fmt.Print("Error while reading user home dir\n")
+		return false
+	}
+	fmt.Print(`User home dir:` + path)
+	dirname, folderErr := os.ReadDir(filepath.Join(path, ".kanteen"))
+	if folderErr != nil {
+		fmt.Print("Kanteen folder does not exist\n")
+		mkFolderErr := os.Mkdir(filepath.Join(path, ".kanteen"), os.ModePerm)
+		if mkFolderErr != nil {
+			fmt.Print("Error while creating kanteen directory\n")
+			return false
+		}
+		fmt.Print("Created kanteen folder\n")
+	}
+	fmt.Print(dirname)
+	created := false
+	createFileError := os.WriteFile(filepath.Join(path, ".kanteen", "default.knt"), newCanteenData, os.ModePerm)
+	if createFileError != nil {
+		created = false
+	} else {
+		created = true
+	}
+	return created
+}

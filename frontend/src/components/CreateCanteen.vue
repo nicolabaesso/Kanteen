@@ -1,17 +1,46 @@
 <script lang="ts" setup>
+import { Button, InputText, FloatLabel, Dialog, ProgressSpinner } from 'primevue';
+import { getCurrentInstance, Ref, ref } from 'vue';
+import { CreateNewCanteenFile } from '../../wailsjs/go/main/App'
 
+let isDialogVisible:Ref<boolean, boolean>=ref<boolean>(false);
+let confirmDialogVisible:Ref<boolean, boolean>=ref<boolean>(false);
+let canteenName: string='';
+
+async function changeDialogVisibility(){
+  isDialogVisible.value=true;
+  const jsonObject={ name: canteenName }
+  const creationResponse = await CreateNewCanteenFile(Array.from(new TextEncoder().encode(JSON.stringify(jsonObject))));
+  if(creationResponse){
+    isDialogVisible.value=false;
+    confirmDialogVisible.value=true;
+  }
+}
 
 </script>
 
 <template>
-  <h1>Pollo fritto</h1>
-  <form>
-    
+  <h1>Nuova cantina</h1>
+  <form id="newCanteenForm">
+    <FloatLabel variant="in">
+      <InputText id="canteenName" :required="true" v-model="canteenName"></InputText>
+      <label for="canteenName">Nome della cantina</label>
+    </FloatLabel>
+    <Button label="Crea cantina" v-on:click="changeDialogVisibility()"></Button>
   </form>
-  <button class="btn"><RouterLink class="btn" to="/">Annulla e ritorna alla pagina principale</RouterLink></button>
+  <RouterLink class="btn" to="/"><Button label="Annulla e ritorna alla pagina principale"></Button></RouterLink>
+  <Dialog :modal="true" :visible="isDialogVisible" :closable="false"><div><h1>Creazione della cantina '{{ canteenName }}' in corso...</h1><ProgressSpinner></ProgressSpinner></div></Dialog>
+  <Dialog :modal="true" :visible="confirmDialogVisible" :closable="false"><div><h1>Cantina '{{ canteenName }}' creata con successo!</h1><RouterLink class="btn" to="/canteen"><Button label="Apri cantina"></Button></RouterLink></div></Dialog>
+
 </template>
 
 <style scoped>
+#newCanteenForm{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .result {
   height: 20px;
   line-height: 20px;

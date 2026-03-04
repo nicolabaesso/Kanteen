@@ -1,12 +1,13 @@
 <script lang="ts" setup>
-import {onBeforeMount} from 'vue'
+import {onBeforeMount, ref, Ref} from 'vue'
 import {CheckCanteenFile} from '../../wailsjs/go/main/App'
 import { Button } from 'primevue';
 
-let isCanteenFilePresent: boolean = false;
+let isCanteenFilePresent:Ref<boolean, boolean>=ref<boolean>(false);
 
 onBeforeMount(async ()=>{
-  isCanteenFilePresent = await CheckCanteenFile();
+  isCanteenFilePresent.value = await CheckCanteenFile();
+  //document.documentElement.classList.toggle('dark-mode');
 })
 
 </script>
@@ -14,10 +15,10 @@ onBeforeMount(async ()=>{
 <template>
   <main>
     <div id="menuHeader">
-      <h1>Kanteen</h1>
     </div>
     <div v-if="isCanteenFilePresent">
       <h2>Cantina disponibile!</h2>
+      <RouterLink to="/canteen"><Button label="Apri cantina"></Button></RouterLink>
     </div>
     <div v-else>
       <h2>Nessuna cantina disponibile!</h2>
