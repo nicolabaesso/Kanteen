@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -32,19 +33,19 @@ func (a *App) Greet(name string) string {
 func (a *App) CheckCanteenFile() bool {
 	path, pathErr := os.UserHomeDir()
 	if pathErr != nil {
-		fmt.Print("Error while reading user home dir\n")
+		fmt.Println("Error while reading user home dir\n")
 		return false
 	}
-	fmt.Print(`User home dir:` + path)
+	fmt.Println(`User home dir:` + path)
 	dirname, folderErr := os.ReadDir(filepath.Join(path, ".kanteen"))
 	if folderErr != nil {
-		fmt.Print("Kanteen folder does not exist\n")
+		fmt.Println("Kanteen folder does not exist\n")
 		return false
 	}
 	found := false
 	for i := 0; i < len(dirname) && !found; i++ {
 		if dirname[i].Name() == "default.knt" {
-			fmt.Print("Found kanteen file!\n")
+			fmt.Println("Found kanteen file!\n")
 			found = true
 		}
 	}
@@ -54,21 +55,21 @@ func (a *App) CheckCanteenFile() bool {
 func (a *App) CreateNewCanteenFile(newCanteenData []byte) bool {
 	path, pathErr := os.UserHomeDir()
 	if pathErr != nil {
-		fmt.Print("Error while reading user home dir\n")
+		fmt.Println("Error while reading user home dir\n")
 		return false
 	}
-	fmt.Print(`User home dir:` + path)
+	fmt.Println(`User home dir:` + path)
 	dirname, folderErr := os.ReadDir(filepath.Join(path, ".kanteen"))
 	if folderErr != nil {
-		fmt.Print("Kanteen folder does not exist\n")
+		fmt.Println("Kanteen folder does not exist\n")
 		mkFolderErr := os.Mkdir(filepath.Join(path, ".kanteen"), os.ModePerm)
 		if mkFolderErr != nil {
-			fmt.Print("Error while creating kanteen directory\n")
+			fmt.Println("Error while creating kanteen directory\n")
 			return false
 		}
-		fmt.Print("Created kanteen folder\n")
+		fmt.Println("Created kanteen folder\n")
 	}
-	fmt.Print(dirname)
+	fmt.Println(dirname)
 	created := false
 	createFileError := os.WriteFile(filepath.Join(path, ".kanteen", "default.knt"), newCanteenData, os.ModePerm)
 	if createFileError != nil {
@@ -77,4 +78,19 @@ func (a *App) CreateNewCanteenFile(newCanteenData []byte) bool {
 		created = true
 	}
 	return created
+}
+
+func (a *App) ReadCanteenFile() (string, error) {
+	fmt.Println("Reading canteen file")
+	path, pathErr := os.UserHomeDir()
+	if pathErr != nil {
+		fmt.Println("Error while reading user home dir\n")
+		return "", errors.New("Cannot read user home dir")
+	}
+	fileContent, err := os.ReadFile(filepath.Join(path, ".kanteen", "default.knt"))
+	if err != nil {
+		fmt.Println("Error while reading file")
+		return "", errors.New("Cannot read file")
+	}
+	return string(fileContent), nil
 }

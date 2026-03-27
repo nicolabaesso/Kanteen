@@ -3,6 +3,7 @@ import App from './App.vue'
 import './style.css';
 import MainMenu from './components/MainMenu.vue';
 import CreateCanteen from './components/CreateCanteen.vue';
+import CanteenOverview from './components/CanteenOverview.vue';
 
 
 import { createMemoryHistory, createRouter } from 'vue-router'
@@ -14,6 +15,7 @@ import { definePreset } from '@primevue/themes';
 const routes = [
   { path: '/', component: MainMenu },
   { path: '/new-canteen', component: CreateCanteen },
+  { path: '/canteen-detail', component: CanteenOverview}
 ]
 
 const router = createRouter({

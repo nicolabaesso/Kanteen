@@ -18,7 +18,7 @@ onBeforeMount(async ()=>{
     </div>
     <div v-if="isCanteenFilePresent">
       <h2>Cantina disponibile!</h2>
-      <RouterLink to="/canteen"><Button label="Apri cantina"></Button></RouterLink>
+      <RouterLink to="/canteen-detail"><Button label="Apri cantina"></Button></RouterLink>
     </div>
     <div v-else>
       <h2>Nessuna cantina disponibile!</h2>

@@ -13,3 +13,7 @@ export function CreateNewCanteenFile(arg1) {
 export function Greet(arg1) {
   return window['go']['main']['App']['Greet'](arg1);
 }
+
+export function ReadCanteenFile() {
+  return window['go']['main']['App']['ReadCanteenFile']();
+}
