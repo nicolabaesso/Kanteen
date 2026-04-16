@@ -1,5 +1,5 @@
 html {
-    background-color: rgb(226, 223, 130);
+    background-color: var(--p-secondary-200);
     text-align: center;
     color: rgb(142, 21, 74);
     --p-inputtext-background: var(--p-primary-50);

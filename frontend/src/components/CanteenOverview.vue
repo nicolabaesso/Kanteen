@@ -1,8 +1,9 @@
 <script lang="ts" setup>
 import { onBeforeMount, ref, Ref } from 'vue';
 import {ReadCanteenFile} from '../../wailsjs/go/main/App'
-import { Button, Column, DataTable, ProgressSpinner, Rating, ToggleSwitch } from 'primevue';
+import { Button, Column, DataTable, ProgressSpinner, Rating, Tag, ToggleSwitch } from 'primevue';
 import { Canteen } from '../types/canteen.type';
+import { WineTypes } from '../types/wine.type';
 
 let canteenInfo:Ref<Canteen>;
 
@@ -15,6 +16,26 @@ let loaded:Ref<boolean, boolean>=ref<boolean>(false);
             loaded.value=true;
         });
     })
+function getTagStyle(wineType:WineTypes){
+    let styleString="";
+    switch (wineType){
+        case 'RED':
+            styleString="background-color: var(--p-primary-800); color: var(--p-secondary-200);";
+        break;
+        case 'ROSE':
+            styleString="background-color: var(--p-primary-100); color: var(--p-secondary-600);";
+        break;
+        case 'WHITE':
+            styleString="background-color: var(--p-secondary-300); color: var(--p-primary-700);";
+        break;
+        default:
+            styleString="background-color: black; color: white";
+
+    }
+    styleString+='border-color: white';
+    return styleString;
+}
+
 </script>
 <template>
     <div v-if="!loaded">
@@ -26,7 +47,11 @@ let loaded:Ref<boolean, boolean>=ref<boolean>(false);
             <h2>Vini presenti nella cantina</h2>
             <DataTable :value="canteenInfo.wines">
                 <Column field="name" header="Nome"></Column>
-                <Column field="type" header="Tipo"></Column>
+                <Column field="type" header="Tipo">
+                    <template #body="slotProps">
+                        <Tag :value="slotProps.data.type" :style="getTagStyle(slotProps.data.type)"></Tag>
+                    </template>
+                </Column>
                 <Column field="year" header="Anno"></Column>
                 <Column field="ranking" header="Voto">
                     <template #body="slotProps">

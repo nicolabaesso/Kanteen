@@ -41,7 +41,7 @@ const kanteenLara = definePreset(Lara,{
         secondary: {
             50: '#faf7db',
             100: '#fdedd1',
-            200: '#fce4b8',
+            200: '#e2df82',
             300: '#facc7b',
             400: '#f8b53d', // This is usually the main 'Action' color
             500: '#ed9b09',
@@ -76,6 +76,27 @@ const kanteenLara = definePreset(Lara,{
                     focusBackground: '{secondary.100}',
                     color: '{secondary.700}',
                     focusColor: '{secondary.800}'
+                }
+            }
+        }
+    },
+    components: {
+        datatable: {
+            colorScheme: {
+                light: {
+                    row: {
+                        background: '{secondary.200}',
+                        color: '{primary.600}',
+                    },
+                    border:{
+                        color:'{primary.600}'
+                    }
+                },
+                dark: {
+                    row: {
+                        background: '{primary.700}',
+                        color: '{secondary.200}',
+                    }
                 }
             }
         }
