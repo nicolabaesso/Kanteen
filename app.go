@@ -2,16 +2,43 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
+
+	"github.com/google/uuid"
 )
 
 // App struct
 type App struct {
 	ctx context.Context
 }
+
+type Canteen struct {
+	Name  string `json:"name"`
+	Wines []Wine `json:"wines"`
+}
+
+type Wine struct {
+	ID        string    `json:"ID"`
+	Name      string    `json:"name"`
+	Type      WineTypes `json:"type"`
+	Year      int       `json:"year"`
+	Ranking   int       `json:"ranking"`
+	Available bool      `json:"available"`
+	Quantity  int       `json:"quantity"`
+}
+
+type WineTypes string
+
+const (
+	Red   WineTypes = "RED"
+	White WineTypes = "WHITE"
+	Rose  WineTypes = "ROSE"
+	None  WineTypes = ""
+)
 
 // NewApp creates a new App application struct
 func NewApp() *App {
@@ -93,4 +120,35 @@ func (a *App) ReadCanteenFile() (string, error) {
 		return "", errors.New("Cannot read file")
 	}
 	return string(fileContent), nil
+}
+
+func (a *App) SaveWineToCanteen(newWine Wine) error {
+	newWine.ID = uuid.New().String()
+	currentCanteen := Canteen{
+		Name:  "Placeholder canteen",
+		Wines: []Wine{},
+	}
+	content, err := a.ReadCanteenFile()
+
+	if err == nil && len(content) > 0 {
+		unmarshalErr := json.Unmarshal([]byte(content), &currentCanteen)
+		if unmarshalErr != nil {
+			fmt.Println("Warning: Could not parse existing JSON, starting fresh.")
+		}
+	}
+	currentCanteen.Wines = append(currentCanteen.Wines, newWine)
+	updatedJson, marshalErr := json.MarshalIndent(currentCanteen, "", "  ")
+	if marshalErr != nil {
+		return fmt.Errorf("failed to encode wines: %w", marshalErr)
+	}
+
+	path, _ := os.UserHomeDir()
+	filePath := filepath.Join(path, ".kanteen", "default.knt")
+
+	writeErr := os.WriteFile(filePath, updatedJson, 0644)
+	if writeErr != nil {
+		return fmt.Errorf("failed to write file: %w", writeErr)
+	}
+
+	return nil
 }

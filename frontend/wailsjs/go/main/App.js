@@ -17,3 +17,7 @@ export function Greet(arg1) {
 export function ReadCanteenFile() {
   return window['go']['main']['App']['ReadCanteenFile']();
 }
+
+export function SaveWineToCanteen(arg1) {
+  return window['go']['main']['App']['SaveWineToCanteen'](arg1);
+}

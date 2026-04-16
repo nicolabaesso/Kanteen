@@ -7,7 +7,7 @@ let isCanteenFilePresent:Ref<boolean, boolean>=ref<boolean>(false);
 
 onBeforeMount(async ()=>{
   isCanteenFilePresent.value = await CheckCanteenFile();
-  //document.documentElement.classList.toggle('dark-mode');
+  document.documentElement.classList.toggle('dark-mode');
 })
 
 </script>

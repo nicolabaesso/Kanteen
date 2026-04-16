@@ -11,11 +11,13 @@ import PrimeVue from 'primevue/config';
 //@ts-ignore
 import Lara  from '@primeuix/themes/lara'
 import { definePreset } from '@primevue/themes';
+import AddWine from './components/AddWine.vue';
 
 const routes = [
   { path: '/', component: MainMenu },
   { path: '/new-canteen', component: CreateCanteen },
-  { path: '/canteen-detail', component: CanteenOverview}
+  { path: '/canteen-detail', component: CanteenOverview},
+  { path: '/add-wine', component: AddWine}
 ]
 
 const router = createRouter({
@@ -37,7 +39,7 @@ const kanteenLara = definePreset(Lara,{
             800: '#35081c'
         },
         secondary: {
-            50: '#fadbe9',
+            50: '#faf7db',
             100: '#fdedd1',
             200: '#fce4b8',
             300: '#facc7b',
@@ -84,7 +86,7 @@ createApp(App).use(router).use(PrimeVue,{
   theme:{
     preset: kanteenLara,
     options:{
-      darkModeSelector: '.dark'
+      darkModeSelector: '.dark-mode'
     }
   }
 }).mount('#app')

@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { Button, InputText, FloatLabel, Dialog, ProgressSpinner } from 'primevue';
-import { getCurrentInstance, Ref, ref } from 'vue';
+import { Ref, ref } from 'vue';
 import { CreateNewCanteenFile } from '../../wailsjs/go/main/App'
 
 let isDialogVisible:Ref<boolean, boolean>=ref<boolean>(false);
