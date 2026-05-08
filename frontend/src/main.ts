@@ -90,12 +90,24 @@ const kanteenLara = definePreset(Lara,{
                     },
                     border:{
                         color:'{primary.600}'
+                    },
+                    header:{
+                        cell:{
+                            background: '{secondary.400}',
+                            color: '{primary.600}',
+                        }
                     }
                 },
                 dark: {
                     row: {
                         background: '{primary.700}',
                         color: '{secondary.200}',
+                    },
+                    header:{
+                        cell:{
+                            background: '{primary.800}',
+                            color: '{secondary.200}',
+                        }
                     }
                 }
             }
