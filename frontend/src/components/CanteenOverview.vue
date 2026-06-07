@@ -1,13 +1,25 @@
 <script lang="ts" setup>
 import { onBeforeMount, ref, Ref } from 'vue';
-import {ReadCanteenFile} from '../../wailsjs/go/main/App'
-import { Button, Column, DataTable, ProgressSpinner, Rating, Tag, ToggleSwitch } from 'primevue';
+import {DeleteWine, ReadCanteenFile} from '../../wailsjs/go/main/App'
+import { Button, Column, DataTable, Dialog, ProgressSpinner, Rating, Tag, ToggleSwitch } from 'primevue';
 import { Canteen } from '../types/canteen.type';
-import { WineTypes } from '../types/wine.type';
+import { Wine, WineTypes } from '../types/wine.type';
 
 let canteenInfo:Ref<Canteen>;
 
 let loaded:Ref<boolean, boolean>=ref<boolean>(false);
+
+let isWineAboutToGetDeleted:Ref<boolean, boolean>=ref<boolean>(false);
+
+let wineToDelete:Ref<Wine,Wine>=ref<Wine>({
+    ID: '',
+    name: '',
+    type: '',
+    year: 0,
+    ranking: 0,
+    available: false,
+    quantity: 0
+});
     onBeforeMount(()=>{
         ReadCanteenFile().then((canteenData)=>{
             canteenInfo=ref<Canteen>(JSON.parse(canteenData) as Canteen);
@@ -34,6 +46,32 @@ function getTagStyle(wineType:WineTypes){
     }
     styleString+='border-color: white';
     return styleString;
+}
+
+function markWineToBeDeleted(wineDeleting:Wine){
+    console.warn(wineToDelete);
+    wineToDelete.value=wineDeleting;
+    isWineAboutToGetDeleted.value=true;
+}
+
+function abortDeletion(){
+    isWineAboutToGetDeleted.value=false;
+    wineToDelete.value={
+        ID: '',
+        name: '',
+        type: '',
+        year: 0,
+        ranking: 0,
+        available: false,
+        quantity: 0
+    }
+}
+
+async function deleteWine(){
+    await DeleteWine(canteenInfo.value.wines!,wineToDelete.value)
+    isWineAboutToGetDeleted.value=false;
+    const canteenData=await ReadCanteenFile();
+    canteenInfo.value=(JSON.parse(canteenData) as Canteen);
 }
 
 </script>
@@ -64,15 +102,37 @@ function getTagStyle(wineType:WineTypes){
                     </template>
                 </Column>
                 <Column field="quantity" header="Quantità"></Column>
+                <Column>
+                    <template #body="slotProps">
+                        <RouterLink to="/edit-wine"> <Button icon="pi pi-pencil" rounded>
+
+                        </Button></RouterLink>
+                    </template>
+                </Column>
+                <Column>
+                    <template #body="slotProps">
+                        <Button icon="pi pi-trash" v-on:click="markWineToBeDeleted(slotProps.data)" rounded>
+
+                        </Button>
+                    </template>
+                </Column>
             </DataTable>
         </div>
         <div class="wineList" v-else>
             <p>Nessun vino presente nella cantina</p>
             
         </div>
-        <RouterLink to="/add-wine"><Button label="Aggiungi vino"></Button></RouterLink>
-        <RouterLink to="/"><Button label="Chiudi cantina"></Button></RouterLink>
+        <RouterLink to="/add-wine"><Button label="Aggiungi vino" rounded></Button></RouterLink>
+        <RouterLink to="/"><Button label="Chiudi cantina" rounded></Button></RouterLink>
     </div>
+    <Dialog :visible="isWineAboutToGetDeleted" :modal="true" :closable="false">
+        <div style="display: flex; flex-direction: column;">
+            <h1>Attenzione!</h1>
+            <h2>Una volta eliminato il vino dalla cantina, dovrà essere reinserito manualmente. Continuare?</h2>
+            <Button severity="danger" v-on:click="deleteWine()">Elimina vino</Button>
+            <Button v-on:click="abortDeletion()">Annulla</Button>
+        </div>
+    </Dialog>
 </template>
 <style scoped>
 #mainContent{

@@ -152,3 +152,39 @@ func (a *App) SaveWineToCanteen(newWine Wine) error {
 
 	return nil
 }
+
+func (a *App) DeleteWine(wineList []Wine, wineToDelete Wine) (bool, error) {
+	currentCanteen := Canteen{
+		Name:  "Placeholder canteen",
+		Wines: []Wine{},
+	}
+	content, err := a.ReadCanteenFile()
+
+	if err == nil && len(content) > 0 {
+		unmarshalErr := json.Unmarshal([]byte(content), &currentCanteen)
+		if unmarshalErr != nil {
+			return false, fmt.Errorf("failed to decode wines: %w", unmarshalErr)
+		}
+	}
+
+	for i := 0; i < len(wineList); i++ {
+		if wineList[i].ID == wineToDelete.ID {
+			wineList = append(wineList[:i], wineList[i+1:]...)
+		}
+	}
+
+	currentCanteen.Wines = wineList
+	updatedJson, marshalErr := json.MarshalIndent(currentCanteen, "", "  ")
+	if marshalErr != nil {
+		return false, fmt.Errorf("failed to encode wines: %w", marshalErr)
+	}
+
+	path, _ := os.UserHomeDir()
+	filePath := filepath.Join(path, ".kanteen", "default.knt")
+
+	writeErr := os.WriteFile(filePath, updatedJson, 0644)
+	if writeErr != nil {
+		return false, fmt.Errorf("failed to write file: %w", writeErr)
+	}
+	return true, nil
+}

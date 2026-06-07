@@ -10,6 +10,10 @@ export function CreateNewCanteenFile(arg1) {
   return window['go']['main']['App']['CreateNewCanteenFile'](arg1);
 }
 
+export function DeleteWine(arg1, arg2) {
+  return window['go']['main']['App']['DeleteWine'](arg1, arg2);
+}
+
 export function Greet(arg1) {
   return window['go']['main']['App']['Greet'](arg1);
 }

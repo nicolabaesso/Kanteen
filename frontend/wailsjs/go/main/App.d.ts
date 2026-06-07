@@ -6,6 +6,8 @@ export function CheckCanteenFile():Promise<boolean>;
 
 export function CreateNewCanteenFile(arg1:Array<number>):Promise<boolean>;
 
+export function DeleteWine(arg1:Array<main.Wine>,arg2:main.Wine):Promise<boolean>;
+
 export function Greet(arg1:string):Promise<string>;
 
 export function ReadCanteenFile():Promise<string>;
