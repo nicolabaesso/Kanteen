@@ -1,5 +1,16 @@
 <script lang="ts" setup>
+  import {ThemeModeUtils} from "./utils/theme-mode.utils";
 
+  document.addEventListener("DOMContentLoaded", () => {
+    const themePreference=localStorage.getItem('themeMode');
+    if(themePreference===null){
+      ThemeModeUtils.setTheme("system");
+    }
+    else{
+      ThemeModeUtils.setTheme(themePreference as 'system'|'dark'|'light');
+    }
+
+  }, {once: true});
 </script>
 
 <template class="flex-container">

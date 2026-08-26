@@ -153,6 +153,51 @@ func (a *App) SaveWineToCanteen(newWine Wine) error {
 	return nil
 }
 
+func (a *App) UpdateWineInCanteen(updatedWine Wine) error {
+    content, err := a.ReadCanteenFile()
+    if err != nil {
+        return err
+    }
+
+    var canteen Canteen
+    err = json.Unmarshal([]byte(content), &canteen)
+    if err != nil {
+        return err
+    }
+
+    // 2. Trova il vino nell'array e aggiornalo
+    wineFound := false
+    for i, w := range canteen.Wines {
+        if w.ID == updatedWine.ID {
+            canteen.Wines[i] = updatedWine
+            wineFound = true
+            break
+        }
+    }
+
+    if !wineFound {
+        return fmt.Errorf("impossibile aggiornare: vino con ID %s non trovato", updatedWine.ID)
+    }
+
+    newData, err := json.MarshalIndent(canteen, "", "  ")
+    if err != nil {
+        return err
+    }
+
+    path, pathErr := os.UserHomeDir()
+    if pathErr != nil {
+        return errors.New("cannot read user home dir")
+    }
+    filePath := filepath.Join(path, ".kanteen", "default.knt")
+
+    err = os.WriteFile(filePath, newData, 0644)
+    if err != nil {
+        return err
+    }
+
+    return nil
+}
+
 func (a *App) DeleteWine(wineList []Wine, wineToDelete Wine) (bool, error) {
 	currentCanteen := Canteen{
 		Name:  "Placeholder canteen",

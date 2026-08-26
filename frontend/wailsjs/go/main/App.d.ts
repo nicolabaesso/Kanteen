@@ -13,3 +13,5 @@ export function Greet(arg1:string):Promise<string>;
 export function ReadCanteenFile():Promise<string>;
 
 export function SaveWineToCanteen(arg1:main.Wine):Promise<void>;
+
+export function UpdateWineInCanteen(arg1:main.Wine):Promise<void>;

@@ -1,14 +1,28 @@
 <script lang="ts" setup>
 import {onBeforeMount, ref, Ref} from 'vue'
 import {CheckCanteenFile} from '../../wailsjs/go/main/App'
-import { Button } from 'primevue';
+import {Button, Dialog, Select, SelectChangeEvent} from 'primevue';
+import {ThemeModeUtils} from "../utils/theme-mode.utils";
 
 let isCanteenFilePresent:Ref<boolean, boolean>=ref<boolean>(false);
 
+let isSettingOpen:Ref<boolean, boolean>=ref<boolean>(false);
+
 onBeforeMount(async ()=>{
   isCanteenFilePresent.value = await CheckCanteenFile();
-  document.documentElement.classList.toggle('dark-mode');
 })
+const selectedTheme = ref(ThemeModeUtils.getTheme());
+
+const appTheme=[
+  {value:'system',label:"Sistema"},
+  {value:'dark',label:"Scuro"},
+  {value:'light',label:"Chiaro"}
+]
+
+function setAppTheme(theme:string){
+  ThemeModeUtils.setTheme(theme as "system" | "dark" | "light");
+  selectedTheme.value=theme as "system" | "dark" | "light";
+}
 
 </script>
 
@@ -16,6 +30,9 @@ onBeforeMount(async ()=>{
   <main>
     <div id="menuHeader">
     </div>
+    <Button class="settings" icon="pi pi-cog" v-on:click="isSettingOpen=true" rounded>
+
+    </Button>
     <div v-if="isCanteenFilePresent">
       <h2>Cantina disponibile!</h2>
       <RouterLink to="/canteen-detail"><Button label="Apri cantina"></Button></RouterLink>
@@ -25,6 +42,13 @@ onBeforeMount(async ()=>{
       <RouterLink to="/new-canteen"><Button label="Crea cantina"></Button></RouterLink>
     </div>
   </main>
+  <Dialog :visible="isSettingOpen" :closable=false v-on:close="isSettingOpen=false">
+    <div class="settingsModal">
+      <label>Tema</label>
+      <Select :default-value="selectedTheme" v-on:change="(event:SelectChangeEvent)=>setAppTheme(event.value)" :v-model="selectedTheme" :options="appTheme" option-label="label" option-value="value" :unselectable="true"></Select>
+    </div>
+    <Button label="Chiudi" v-on:click="isSettingOpen=false"></Button>
+  </Dialog>
 </template>
 
 <style scoped>
@@ -32,6 +56,19 @@ onBeforeMount(async ()=>{
   height: 20px;
   line-height: 20px;
   margin: 1.5rem auto;
+}
+
+.settings {
+  position: absolute;
+  top:10%;
+  right: 10%;
+}
+
+.settingsModal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5%;
 }
 
 .input-box .btn {

@@ -13,12 +13,15 @@ import PrimeVue from 'primevue/config';
 import Lara  from '@primeuix/themes/lara'
 import { definePreset } from '@primevue/themes';
 import AddWine from './components/AddWine.vue';
+import EditWine from "./components/EditWine.vue";
+import {createPinia} from "pinia";
 
 const routes = [
   { path: '/', component: MainMenu },
   { path: '/new-canteen', component: CreateCanteen },
   { path: '/canteen-detail', component: CanteenOverview},
-  { path: '/add-wine', component: AddWine}
+  { path: '/add-wine', component: AddWine},
+  { path: '/edit-wine', component: EditWine },
 ]
 
 const router = createRouter({
@@ -116,7 +119,9 @@ const kanteenLara = definePreset(Lara,{
     }
 });
 
-createApp(App).use(router).use(PrimeVue,{
+const pinia=createPinia();
+
+createApp(App).use(router).use(pinia).use(PrimeVue,{
   theme:{
     preset: kanteenLara,
     options:{

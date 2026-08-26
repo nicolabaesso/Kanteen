@@ -25,3 +25,7 @@ export function ReadCanteenFile() {
 export function SaveWineToCanteen(arg1) {
   return window['go']['main']['App']['SaveWineToCanteen'](arg1);
 }
+
+export function UpdateWineInCanteen(arg1) {
+  return window['go']['main']['App']['UpdateWineInCanteen'](arg1);
+}
