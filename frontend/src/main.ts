@@ -15,6 +15,7 @@ import { definePreset } from '@primevue/themes';
 import AddWine from './components/AddWine.vue';
 import EditWine from "./components/EditWine.vue";
 import {createPinia} from "pinia";
+import {createI18n} from "vue-i18n";
 
 const routes = [
   { path: '/', component: MainMenu },
@@ -121,6 +122,25 @@ const kanteenLara = definePreset(Lara,{
 
 const pinia=createPinia();
 
+const i18n=createI18n({
+    locale: 'en',
+    fallbackLocale: 'en',
+    messages: {
+        it:{
+            canteen:{
+                available: "Cantina disponibile!",
+                open:"Apri cantina",
+            }
+        },
+        en:{
+            canteen:{
+                available: "Canteen available!",
+                open:"Open canteen"
+            }
+        }
+    }
+});
+
 createApp(App).use(router).use(pinia).use(PrimeVue,{
   theme:{
     preset: kanteenLara,
@@ -128,4 +148,4 @@ createApp(App).use(router).use(pinia).use(PrimeVue,{
       darkModeSelector: '.dark-mode'
     }
   }
-}).mount('#app')
+}).use(i18n).mount('#app')

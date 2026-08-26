@@ -3,6 +3,11 @@ import {onBeforeMount, ref, Ref} from 'vue'
 import {CheckCanteenFile} from '../../wailsjs/go/main/App'
 import {Button, Dialog, Select, SelectChangeEvent} from 'primevue';
 import {ThemeModeUtils} from "../utils/theme-mode.utils";
+import {useI18n} from "vue-i18n";
+import {useLanguage} from "../utils/language.utils";
+import {LanguageType} from "../types/language.type";
+const { t, locale } = useI18n();
+const {setLanguage} = useLanguage();
 
 let isCanteenFilePresent:Ref<boolean, boolean>=ref<boolean>(false);
 
@@ -12,16 +17,27 @@ onBeforeMount(async ()=>{
   isCanteenFilePresent.value = await CheckCanteenFile();
 })
 const selectedTheme = ref(ThemeModeUtils.getTheme());
-
+const selectedLanguage = ref('en');
 const appTheme=[
   {value:'system',label:"Sistema"},
   {value:'dark',label:"Scuro"},
   {value:'light',label:"Chiaro"}
 ]
 
+const appLanguage=[
+  {value:'it',label:"Italiano"},
+  {value:'en',label:"English"},
+]
+
+
 function setAppTheme(theme:string){
   ThemeModeUtils.setTheme(theme as "system" | "dark" | "light");
   selectedTheme.value=theme as "system" | "dark" | "light";
+}
+
+function setAppLanguage(language:string){
+  setLanguage(language as LanguageType);
+  selectedLanguage.value=language as LanguageType;
 }
 
 </script>
@@ -34,8 +50,8 @@ function setAppTheme(theme:string){
 
     </Button>
     <div v-if="isCanteenFilePresent">
-      <h2>Cantina disponibile!</h2>
-      <RouterLink to="/canteen-detail"><Button label="Apri cantina"></Button></RouterLink>
+      <h2>{{ t('canteen.available') }}</h2>
+      <RouterLink to="/canteen-detail"><Button :label="t('canteen.open')"></Button></RouterLink>
     </div>
     <div v-else>
       <h2>Nessuna cantina disponibile!</h2>
@@ -46,6 +62,8 @@ function setAppTheme(theme:string){
     <div class="settingsModal">
       <label>Tema</label>
       <Select :default-value="selectedTheme" v-on:change="(event:SelectChangeEvent)=>setAppTheme(event.value)" :v-model="selectedTheme" :options="appTheme" option-label="label" option-value="value" :unselectable="true"></Select>
+      <label>Lingua</label>
+      <Select :default-value="selectedLanguage" v-on:change="(event:SelectChangeEvent)=>setAppLanguage(event.value)" :v-model="selectedLanguage" :options="appLanguage" option-label="label" option-value="value" :unselectable="true"></Select>
     </div>
     <Button label="Chiudi" v-on:click="isSettingOpen=false"></Button>
   </Dialog>

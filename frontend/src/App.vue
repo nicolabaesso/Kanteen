@@ -1,5 +1,7 @@
 <script lang="ts" setup>
   import {ThemeModeUtils} from "./utils/theme-mode.utils";
+  import {LanguageType} from "./types/language.type";
+  import {useLanguage} from "./utils/language.utils";
 
   document.addEventListener("DOMContentLoaded", () => {
     const themePreference=localStorage.getItem('themeMode');
@@ -9,7 +11,9 @@
     else{
       ThemeModeUtils.setTheme(themePreference as 'system'|'dark'|'light');
     }
-
+    const {setLanguage}=useLanguage();
+    const languagePreference=localStorage.getItem('language');
+    setLanguage(languagePreference ? languagePreference as LanguageType : 'system');
   }, {once: true});
 </script>
 
