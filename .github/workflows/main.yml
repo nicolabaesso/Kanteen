@@ -3,13 +3,11 @@ name: Wails build
 on: workflow_dispatch
 
 env:
-  # Necessary for most environments as build failure can occur due to OOM issues
   NODE_OPTIONS: "--max-old-space-size=4096"
 
 jobs:
   build:
     strategy:
-      # Failure in one platform build won't impact the others
       fail-fast: false
       matrix:
         build:
@@ -34,3 +32,9 @@ jobs:
         with:
           build-name: 'Kanteen'
           build-platform: ${{ matrix.build.platform }}
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kanteen-${{ runner.os }}
+          path: build/bin/*
