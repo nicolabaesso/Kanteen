@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import {onBeforeMount, ref, Ref} from 'vue'
+import {computed, onBeforeMount, ref, Ref} from 'vue'
 import {CheckCanteenFile} from '../../wailsjs/go/main/App'
 import {Button, Dialog, Select, SelectChangeEvent} from 'primevue';
 import {ThemeModeUtils} from "../utils/theme-mode.utils";
@@ -18,11 +18,13 @@ onBeforeMount(async ()=>{
 })
 const selectedTheme = ref(ThemeModeUtils.getTheme());
 const selectedLanguage = ref('en');
-const appTheme=[
-  {value:'system',label:"Sistema"},
-  {value:'dark',label:"Scuro"},
-  {value:'light',label:"Chiaro"}
-]
+const appTheme=computed(()=>
+  [
+    {value:'system',label:t('settings.systemTheme')},
+    {value:'dark',label:t('settings.darkTheme')},
+    {value:'light',label:t('settings.lightTheme')},
+  ]
+)
 
 const appLanguage=[
   {value:'it',label:"Italiano"},
@@ -54,18 +56,18 @@ function setAppLanguage(language:string){
       <RouterLink to="/canteen-detail"><Button :label="t('canteen.open')"></Button></RouterLink>
     </div>
     <div v-else>
-      <h2>Nessuna cantina disponibile!</h2>
-      <RouterLink to="/new-canteen"><Button label="Crea cantina"></Button></RouterLink>
+      <h2>{{t('canteen.unavailable')}}</h2>
+      <RouterLink to="/new-canteen"><Button :label="t('canteen.create')"></Button></RouterLink>
     </div>
   </main>
   <Dialog :visible="isSettingOpen" :closable=false v-on:close="isSettingOpen=false">
     <div class="settingsModal">
-      <label>Tema</label>
+      <label>{{t('settings.theme')}}</label>
       <Select :default-value="selectedTheme" v-on:change="(event:SelectChangeEvent)=>setAppTheme(event.value)" :v-model="selectedTheme" :options="appTheme" option-label="label" option-value="value" :unselectable="true"></Select>
-      <label>Lingua</label>
+      <label>{{t('settings.language')}}</label>
       <Select :default-value="selectedLanguage" v-on:change="(event:SelectChangeEvent)=>setAppLanguage(event.value)" :v-model="selectedLanguage" :options="appLanguage" option-label="label" option-value="value" :unselectable="true"></Select>
     </div>
-    <Button label="Chiudi" v-on:click="isSettingOpen=false"></Button>
+    <Button :label="t('settings.close')" v-on:click="isSettingOpen=false"></Button>
   </Dialog>
 </template>
 

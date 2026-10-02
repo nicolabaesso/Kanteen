@@ -130,12 +130,32 @@ const i18n=createI18n({
             canteen:{
                 available: "Cantina disponibile!",
                 open:"Apri cantina",
+                create:"Crea cantina",
+                unavailable: "Nessuna cantina disponibile!",
+            },
+            settings:{
+                theme:"Tema",
+                darkTheme:"Scuro",
+                lightTheme:"Chiaro",
+                systemTheme:"Sistema",
+                language:"Lingua",
+                close:"Chiudi"
             }
         },
         en:{
             canteen:{
                 available: "Canteen available!",
-                open:"Open canteen"
+                open:"Open canteen",
+                create:"Create Canteen",
+                unavailable: "No canteen available!",
+            },
+            settings:{
+                theme:"Theme",
+                darkTheme:"Dark",
+                lightTheme:"Light",
+                systemTheme:"System",
+                language:"Language",
+                close:"Close"
             }
         }
     }
