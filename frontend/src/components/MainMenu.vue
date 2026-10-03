@@ -6,7 +6,7 @@ import {ThemeModeUtils} from "../utils/theme-mode.utils";
 import {useI18n} from "vue-i18n";
 import {useLanguage} from "../utils/language.utils";
 import {LanguageType} from "../types/language.type";
-const { t, locale } = useI18n();
+const { t } = useI18n();
 const {setLanguage} = useLanguage();
 
 let isCanteenFilePresent:Ref<boolean, boolean>=ref<boolean>(false);

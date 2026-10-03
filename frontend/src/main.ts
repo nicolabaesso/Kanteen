@@ -149,6 +149,15 @@ const i18n=createI18n({
                 addWine:"Aggiungi vino",
                 closeCanteen:"Chiudi cantina"
             },
+            createCanteen:{
+                newCanteen:"Nuova cantina",
+                canteenName:"Nome cantina",
+                createCanteen:"Crea cantina",
+                abortAndBackToMainMenu:"Annulla e torna alla pagina principale",
+                creationInProgress:"Creazione della cantina {canteenName} in corso..",
+                creationSuccess:"Cantina {canteenName} creata con successo!",
+                openCanteen:"Apri cantina",
+            },
             deleteCanteen:{
               warning:"Attenzione",
               continue:"Questa è un'azione irreversibile. Sicuro di voler procedere all'eliminazione?",
@@ -185,6 +194,15 @@ const i18n=createI18n({
                 winesNotAvailable: "No wine available in canteen",
                 addWine:"Add wine",
                 closeCanteen:"Close canteen"
+            },
+            createCanteen:{
+                newCanteen:"New canteen",
+                canteenName:"Canteen name",
+                createCanteen:"Create canteen",
+                abortAndBackToMainMenu:"Abort and return to main menu",
+                creationInProgress:"Creation of canteen {canteenName} in progress..",
+                creationSuccess:"Canteen {canteenName} created successfully!",
+                openCanteen:"Open canteen",
             },
             deleteCanteen:{
                 warning:"Warning",

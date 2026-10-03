@@ -2,6 +2,8 @@
 import { Button, InputText, FloatLabel, Dialog, ProgressSpinner } from 'primevue';
 import { Ref, ref } from 'vue';
 import { CreateNewCanteenFile } from '../../wailsjs/go/main/App'
+import {useI18n} from "vue-i18n";
+const { t } = useI18n();
 
 let isDialogVisible:Ref<boolean, boolean>=ref<boolean>(false);
 let confirmDialogVisible:Ref<boolean, boolean>=ref<boolean>(false);
@@ -20,18 +22,18 @@ async function changeDialogVisibility(){
 </script>
 
 <template>
-  <h1>Nuova cantina</h1>
+  <h1>{{ t('createCanteen.newCanteen') }}</h1>
   <form id="newCanteenForm">
     <FloatLabel variant="in">
       <InputText id="canteenName" :required="true" v-model="canteenName"></InputText>
-      <label for="canteenName">Nome della cantina</label>
+      <label for="canteenName">{{t('createCanteen.canteenName')}}</label>
     </FloatLabel>
-    <Button label="Crea cantina" v-on:click="changeDialogVisibility()"></Button>
+    <Button :label="t('createCanteen.createCanteen')" v-on:click="changeDialogVisibility()"></Button>
   </form>
-  <RouterLink class="btn" to="/"><Button label="Annulla e ritorna alla pagina principale"></Button></RouterLink>
-  <Dialog :modal="true" :visible="isDialogVisible" :closable="false"><div><h1>Creazione della cantina '{{ canteenName }}' in corso...</h1><ProgressSpinner></ProgressSpinner></div></Dialog>
-  <Dialog :modal="true" :visible="confirmDialogVisible" :closable="false"><div><h1>Cantina '{{ canteenName }}' creata con successo!</h1><RouterLink class="btn" to="/canteen"><Button label="Apri cantina"></Button></RouterLink></div></Dialog>
-
+  <RouterLink class="btn" to="/"><Button :label="t('createCanteen.abortAndBackToMainMenu')"></Button></RouterLink>
+  <Dialog :modal="true" :visible="isDialogVisible" :closable="false"><div><h1>{{t('createCanteen.creationInProgress',{canteenName:canteenName})}} </h1><ProgressSpinner></ProgressSpinner></div></Dialog>
+  <Dialog :modal="true" :visible="confirmDialogVisible" :closable="false"><div><h1>{{t('createCanteen.creationSuccess',{canteenName:canteenName})}}</h1>
+  <RouterLink class="btn" to="/canteen"><Button :label="t('createCanteen.openCantine')"></Button></RouterLink></div></Dialog>
 </template>
 
 <style scoped>
