@@ -116,6 +116,18 @@ const kanteenLara = definePreset(Lara,{
                     }
                 }
             }
+        },
+        dialog: {
+            colorScheme: {
+                light: {
+                    background: '{secondary.200}',
+                    color: '{primary.600}',
+                },
+                dark: {
+                    background: '{primary.700}',
+                    color: '{secondary.200}',
+                }
+            }
         }
     }
 });
@@ -132,6 +144,16 @@ const i18n=createI18n({
                 open:"Apri cantina",
                 create:"Crea cantina",
                 unavailable: "Nessuna cantina disponibile!",
+                winesAvailable: "Vini presenti",
+                winesNotAvailable: "Nessun vino presente nella cantina",
+                addWine:"Aggiungi vino",
+                closeCanteen:"Chiudi cantina"
+            },
+            deleteCanteen:{
+              warning:"Attenzione",
+              continue:"Questa è un'azione irreversibile. Sicuro di voler procedere all'eliminazione?",
+              deleteWine:"Elimina vino",
+              abort:"Annulla"
             },
             settings:{
                 theme:"Tema",
@@ -140,6 +162,17 @@ const i18n=createI18n({
                 systemTheme:"Sistema",
                 language:"Lingua",
                 close:"Chiudi"
+            },
+            wineInfo:{
+                name:"Nome",
+                type:"Tipo",
+                red:"ROSSO",
+                white:"BIANCO",
+                rose:"ROSÈ",
+                year:"Anno",
+                ranking:"Voto",
+                available:"Disponibile",
+                quantity:"Quantità"
             }
         },
         en:{
@@ -148,6 +181,16 @@ const i18n=createI18n({
                 open:"Open canteen",
                 create:"Create Canteen",
                 unavailable: "No canteen available!",
+                winesAvailable: "Wines available",
+                winesNotAvailable: "No wine available in canteen",
+                addWine:"Add wine",
+                closeCanteen:"Close canteen"
+            },
+            deleteCanteen:{
+                warning:"Warning",
+                continue:"This is a irreversible action. Do you still want to delete?",
+                deleteWine:"Delete wine",
+                abort:"Abort"
             },
             settings:{
                 theme:"Theme",
@@ -156,6 +199,17 @@ const i18n=createI18n({
                 systemTheme:"System",
                 language:"Language",
                 close:"Close"
+            },
+            wineInfo:{
+                name:"Name",
+                type:"Type",
+                red:"RED",
+                white:"WHITE",
+                rose:"ROSE",
+                year:"Year",
+                ranking:"Ranking",
+                available:"Available",
+                quantity:"Quantity"
             }
         }
     }

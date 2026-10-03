@@ -5,7 +5,8 @@ import { Button, Column, DataTable, Dialog, ProgressSpinner, Rating, Tag, Toggle
 import { Canteen } from '../types/canteen.type';
 import { Wine, WineTypes } from '../types/wine.type';
 import { useWineEditStore } from '../stores/WineStore';
-
+import {useI18n} from "vue-i18n";
+const { t } = useI18n();
 const wineEditStore = useWineEditStore();
 
 let canteenInfo:Ref<Canteen>;
@@ -31,6 +32,18 @@ onBeforeMount(()=>{
     loaded.value=true;
   });
 })
+
+function getWineType(wineType:WineTypes){
+  if(wineType==='RED'){
+    return t('wineInfo.red');
+  }
+  else if(wineType==='WHITE'){
+    return t('wineInfo.white');
+  }
+  else{
+    return t('wineInfo.rose');
+  }
+}
 function getTagStyle(wineType:WineTypes){
   let styleString="";
   switch (wineType){
@@ -85,26 +98,26 @@ async function deleteWine(){
   <div id="mainContent" v-if="loaded">
     <h1>{{ canteenInfo.name }}</h1>
     <div v-if="canteenInfo.wines && canteenInfo.wines.length!=0">
-      <h2>Vini presenti nella cantina</h2>
+      <h2>{{t('canteen.winesAvailable')}}</h2>
       <DataTable :value="canteenInfo.wines">
-        <Column field="name" header="Nome"></Column>
-        <Column field="type" header="Tipo">
+        <Column field="name" :header="t('wineInfo.name')"></Column>
+        <Column field="type" :header="t('wineInfo.type')">
           <template #body="slotProps">
-            <Tag :value="slotProps.data.type" :style="getTagStyle(slotProps.data.type)"></Tag>
+            <Tag :value="getWineType(slotProps.data.type)" :style="getTagStyle(slotProps.data.type)"></Tag>
           </template>
         </Column>
-        <Column field="year" header="Anno"></Column>
-        <Column field="ranking" header="Voto">
+        <Column field="year" :header="t('wineInfo.year')"></Column>
+        <Column field="ranking" :header="t('wineInfo.ranking')">
           <template #body="slotProps">
             <Rating :modelValue="slotProps.data.ranking" readonly />
           </template>
         </Column>
-        <Column field="available" header="Disponibile">
+        <Column field="available" :header="t('wineInfo.available')">
           <template #body="slotProps">
             <ToggleSwitch :default-value="slotProps.data.available" readonly />
           </template>
         </Column>
-        <Column field="quantity" header="Quantità"></Column>
+        <Column field="quantity" :header="t('wineInfo.quantity')"></Column>
         <Column>
           <template #body="slotProps">
             <RouterLink to="/edit-wine">
@@ -123,18 +136,17 @@ async function deleteWine(){
       </DataTable>
     </div>
     <div class="wineList" v-else>
-      <p>Nessun vino presente nella cantina</p>
-
+      <p>{{t('canteen.winesNotAvailable')}}</p>
     </div>
-    <RouterLink to="/add-wine"><Button label="Aggiungi vino" rounded></Button></RouterLink>
-    <RouterLink to="/"><Button label="Chiudi cantina" rounded></Button></RouterLink>
+    <RouterLink to="/add-wine"><Button :label="t('canteen.addWine')" rounded></Button></RouterLink>
+    <RouterLink to="/"><Button :label="t('canteen.closeCanteen')" rounded></Button></RouterLink>
   </div>
   <Dialog :visible="isWineAboutToGetDeleted" :modal="true" :closable="false">
     <div style="display: flex; flex-direction: column;">
-      <h1>Attenzione!</h1>
-      <h2>Una volta eliminato il vino dalla cantina, dovrà essere reinserito manualmente. Continuare?</h2>
-      <Button severity="danger" v-on:click="deleteWine()">Elimina vino</Button>
-      <Button v-on:click="abortDeletion()">Annulla</Button>
+      <h1>{{t('deleteCanteen.warning')}}</h1>
+      <h2>{{ t('deleteCanteen.continue') }}</h2>
+      <Button severity="danger" v-on:click="deleteWine()">{{t('deleteCanteen.deleteWine')}}</Button>
+      <Button v-on:click="abortDeletion()">{{t('deleteCanteen.abort')}}</Button>
     </div>
   </Dialog>
 </template>
