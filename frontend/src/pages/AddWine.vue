@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router';
 import { Wine } from '../types/wine.type';
 import { ref, Ref } from 'vue';
 import {SaveWineToCanteen} from '../../wailsjs/go/main/App'
+import FlexibleRating from "../components/FlexibleRating.vue";
 
 let isWineNotCorrect:Ref<boolean, boolean>=ref<boolean>(false);
 
@@ -16,7 +17,6 @@ let wine:Ref<Wine>=ref<Wine>({
     available: false,
     quantity: 0
 });
-
 let wineDate:Date=new Date();
 
 const wineOptions=[
@@ -59,8 +59,7 @@ function saveWine(){
       
       
       <label>Valutazione</label>
-      <Rating v-model="wine.ranking"></Rating>
-    
+      <FlexibleRating v-model="wine.ranking"></FlexibleRating>
       <label>Disponibile in cantina?</label>
       <ToggleButton v-model="wine.available" onLabel="Sì" off-label="No"></ToggleButton>
       <label>Quantità</label>

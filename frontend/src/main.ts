@@ -2,9 +2,9 @@ import {createApp} from 'vue'
 import App from './App.vue'
 import './style.css';
 import 'primeicons/primeicons.css';
-import MainMenu from './components/MainMenu.vue';
-import CreateCanteen from './components/CreateCanteen.vue';
-import CanteenOverview from './components/CanteenOverview.vue';
+import MainMenu from './pages/MainMenu.vue';
+import CreateCanteen from './pages/CreateCanteen.vue';
+import CanteenOverview from './pages/CanteenOverview.vue';
 
 
 import { createMemoryHistory, createRouter } from 'vue-router'
@@ -12,8 +12,8 @@ import PrimeVue from 'primevue/config';
 //@ts-ignore
 import Lara  from '@primeuix/themes/lara'
 import { definePreset } from '@primevue/themes';
-import AddWine from './components/AddWine.vue';
-import EditWine from "./components/EditWine.vue";
+import AddWine from './pages/AddWine.vue';
+import EditWine from "./pages/EditWine.vue";
 import {createPinia} from "pinia";
 import {createI18n} from "vue-i18n";
 

@@ -26,7 +26,7 @@ type Wine struct {
 	Name      string    `json:"name"`
 	Type      WineTypes `json:"type"`
 	Year      int       `json:"year"`
-	Ranking   int       `json:"ranking"`
+	Ranking   float32       `json:"ranking"`
 	Available bool      `json:"available"`
 	Quantity  int       `json:"quantity"`
 }

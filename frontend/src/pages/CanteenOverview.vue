@@ -6,6 +6,7 @@ import { Canteen } from '../types/canteen.type';
 import { Wine, WineTypes } from '../types/wine.type';
 import { useWineEditStore } from '../stores/WineStore';
 import {useI18n} from "vue-i18n";
+import FlexibleRating from '../components/FlexibleRating.vue';
 const { t } = useI18n();
 const wineEditStore = useWineEditStore();
 
@@ -109,7 +110,7 @@ async function deleteWine(){
         <Column field="year" :header="t('wineInfo.year')"></Column>
         <Column field="ranking" :header="t('wineInfo.ranking')">
           <template #body="slotProps">
-            <Rating :modelValue="slotProps.data.ranking" readonly />
+            <FlexibleRating :modelValue="slotProps.data.ranking" readonly></FlexibleRating>
           </template>
         </Column>
         <Column field="available" :header="t('wineInfo.available')">
