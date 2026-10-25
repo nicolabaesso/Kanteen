@@ -1,0 +1,78 @@
+{
+  "canteen": {
+    "available": "Canteen available!",
+    "open": "Open canteen",
+    "create": "Create Canteen",
+    "unavailable": "No canteen available!",
+    "winesAvailable": "Wines available",
+    "winesNotAvailable": "No wine available in canteen",
+    "addWine": "Add wine",
+    "closeCanteen": "Close canteen"
+  },
+  "createCanteen": {
+    "newCanteen": "New canteen",
+    "canteenName": "Canteen name",
+    "createCanteen": "Create canteen",
+    "abortAndBackToMainMenu": "Abort and return to main menu",
+    "creationInProgress": "Creation of canteen {canteenName} in progress..",
+    "creationSuccess": "Canteen {canteenName} created successfully!",
+    "openCanteen": "Open canteen"
+  },
+  "deleteCanteen": {
+    "warning": "Warning",
+    "continue": "This is a irreversible action. Do you still want to delete?",
+    "deleteWine": "Delete wine",
+    "abort": "Abort"
+  },
+  "newWine": {
+    "title": "Add new wine",
+    "name": "Name",
+    "type": "Type",
+    "year": "Year",
+    "rating": "Rating",
+    "available": "Available in canteen?",
+    "yes": "Yes",
+    "no": "No",
+    "quantity": "Quantity",
+    "save": "Save wine",
+    "returnToCanteen": "Return to canteen",
+    "cannotSaveWine": "Cannot save wine",
+    "checkAndRetry": "Check the mandatory data (name and type), then retry",
+    "closeFailureDialog": "Close"
+  },
+  "editWine": {
+    "title": "Edit wine",
+    "name": "Name",
+    "type": "Type",
+    "year": "Year",
+    "rating": "Rating",
+    "available": "Available in canteen?",
+    "yes": "Yes",
+    "no": "No",
+    "quantity": "Quantity",
+    "save": "Save wine",
+    "returnToCanteen": "Return to canteen",
+    "cannotSaveWine": "Cannot save wine",
+    "checkAndRetry": "Check the mandatory data (name and type), then retry",
+    "closeFailureDialog": "Close"
+  },
+  "settings": {
+    "theme": "Theme",
+    "darkTheme": "Dark",
+    "lightTheme": "Light",
+    "systemTheme": "System",
+    "language": "Language",
+    "close": "Close"
+  },
+  "wineInfo": {
+    "name": "Name",
+    "type": "Type",
+    "red": "Red",
+    "white": "White",
+    "rose": "Rose",
+    "year": "Year",
+    "ranking": "Ranking",
+    "available": "Available",
+    "quantity": "Quantity"
+  }
+}

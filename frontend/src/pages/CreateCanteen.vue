@@ -33,7 +33,7 @@ async function changeDialogVisibility(){
   <RouterLink class="btn" to="/"><Button :label="t('createCanteen.abortAndBackToMainMenu')"></Button></RouterLink>
   <Dialog :modal="true" :visible="isDialogVisible" :closable="false"><div><h1>{{t('createCanteen.creationInProgress',{canteenName:canteenName})}} </h1><ProgressSpinner></ProgressSpinner></div></Dialog>
   <Dialog :modal="true" :visible="confirmDialogVisible" :closable="false"><div><h1>{{t('createCanteen.creationSuccess',{canteenName:canteenName})}}</h1>
-  <RouterLink class="btn" to="/canteen"><Button :label="t('createCanteen.openCantine')"></Button></RouterLink></div></Dialog>
+  <RouterLink class="btn" to="/canteen"><Button :label="t('createCanteen.openCanteen')"></Button></RouterLink></div></Dialog>
 </template>
 
 <style scoped>

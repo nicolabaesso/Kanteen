@@ -5,7 +5,8 @@ import 'primeicons/primeicons.css';
 import MainMenu from './pages/MainMenu.vue';
 import CreateCanteen from './pages/CreateCanteen.vue';
 import CanteenOverview from './pages/CanteenOverview.vue';
-
+import it from './assets/locales/it.json';
+import en from './assets/locales/en.json';
 
 import { createMemoryHistory, createRouter } from 'vue-router'
 import PrimeVue from 'primevue/config';
@@ -138,126 +139,8 @@ const i18n=createI18n({
     locale: 'en',
     fallbackLocale: 'en',
     messages: {
-        it:{
-            canteen:{
-                available: "Cantina disponibile!",
-                open:"Apri cantina",
-                create:"Crea cantina",
-                unavailable: "Nessuna cantina disponibile!",
-                winesAvailable: "Vini presenti",
-                winesNotAvailable: "Nessun vino presente nella cantina",
-                addWine:"Aggiungi vino",
-                closeCanteen:"Chiudi cantina"
-            },
-            createCanteen:{
-                newCanteen:"Nuova cantina",
-                canteenName:"Nome cantina",
-                createCanteen:"Crea cantina",
-                abortAndBackToMainMenu:"Annulla e torna alla pagina principale",
-                creationInProgress:"Creazione della cantina {canteenName} in corso..",
-                creationSuccess:"Cantina {canteenName} creata con successo!",
-                openCanteen:"Apri cantina",
-            },
-            deleteCanteen:{
-              warning:"Attenzione",
-              continue:"Questa è un'azione irreversibile. Sicuro di voler procedere all'eliminazione?",
-              deleteWine:"Elimina vino",
-              abort:"Annulla"
-            },
-            newWine:{
-              title:"Aggiungi nuovo vino",
-              name:"Nome",
-              type:"Tipologia",
-              year:"Anno di produzione",
-                rating:"Valutazione",
-              available:"Disponibile in cantina?",
-              quantity:"Quantità",
-              save:"Salva vino",
-              returnToCanteen:"Ritorna alla cantina",
-                cannotSaveWine:"Impossibile salvare il vino",
-                checkAndRetry:"Controllare di aver fornito i dati obbligatori (nome e tipologia) e riprovare",
-                closeFailureDialog:"Chiudi"
-            },
-            settings:{
-                theme:"Tema",
-                darkTheme:"Scuro",
-                lightTheme:"Chiaro",
-                systemTheme:"Sistema",
-                language:"Lingua",
-                close:"Chiudi"
-            },
-            wineInfo:{
-                name:"Nome",
-                type:"Tipo",
-                red:"Rosso",
-                white:"Bianco",
-                rose:"Rosè",
-                year:"Anno",
-                ranking:"Voto",
-                available:"Disponibile",
-                quantity:"Quantità"
-            }
-        },
-        en:{
-            canteen:{
-                available: "Canteen available!",
-                open:"Open canteen",
-                create:"Create Canteen",
-                unavailable: "No canteen available!",
-                winesAvailable: "Wines available",
-                winesNotAvailable: "No wine available in canteen",
-                addWine:"Add wine",
-                closeCanteen:"Close canteen"
-            },
-            createCanteen:{
-                newCanteen:"New canteen",
-                canteenName:"Canteen name",
-                createCanteen:"Create canteen",
-                abortAndBackToMainMenu:"Abort and return to main menu",
-                creationInProgress:"Creation of canteen {canteenName} in progress..",
-                creationSuccess:"Canteen {canteenName} created successfully!",
-                openCanteen:"Open canteen",
-            },
-            deleteCanteen:{
-                warning:"Warning",
-                continue:"This is a irreversible action. Do you still want to delete?",
-                deleteWine:"Delete wine",
-                abort:"Abort"
-            },
-            newWine:{
-                title:"Add new wine",
-                name:"Name",
-                type:"Type",
-                year:"Year",
-                rating:"Rating",
-                available:"Available in canteen?",
-                quantity:"Quantity",
-                save:"Save wine",
-                returnToCanteen:"Return to canteen",
-                cannotSaveWine:"Cannot save wine",
-                checkAndRetry:"Check the mandatory data (name and type), then retry",
-                closeFailureDialog:"Close"
-            },
-            settings:{
-                theme:"Theme",
-                darkTheme:"Dark",
-                lightTheme:"Light",
-                systemTheme:"System",
-                language:"Language",
-                close:"Close"
-            },
-            wineInfo:{
-                name:"Name",
-                type:"Type",
-                red:"Red",
-                white:"White",
-                rose:"Rose",
-                year:"Year",
-                ranking:"Ranking",
-                available:"Available",
-                quantity:"Quantity"
-            }
-        }
+        it:it,
+        en:en
     }
 });
 

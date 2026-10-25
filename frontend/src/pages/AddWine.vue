@@ -63,14 +63,14 @@ function saveWine(){
       <label>{{t('newWine.rating')}}</label>
       <FlexibleRating v-model="wine.ranking"></FlexibleRating>
       <label>{{t('newWine.available')}}</label>
-      <ToggleButton v-model="wine.available" onLabel="Sì" off-label="No"></ToggleButton>
+      <ToggleButton v-model="wine.available" :onLabel="t('newWine.yes')" :off-label="t('newWine.no')"></ToggleButton>
       <label>{{t('newWine.quantity')}}</label>
       <InputNumber v-model="wine.quantity" :disabled="!wine.available" :default-value="0"></InputNumber>
     
     <Button :label="t('newWine.save')" v-on:click="saveWine()"></Button>
   </div>
   <RouterLink to="/canteen-detail"><Button :label="t('newWine.returnToCanteen')"></Button></RouterLink>
-  <Dialog :modal="true" :visible="isWineNotCorrect" :closable="false"><div><h1>{{t('newWine.cannotSaveWine')}}</h1><h2>{{t('newWine.checkAndRetry')}}</h2><Button label="Chiudi" v-on:click="isWineNotCorrect=false"></Button></div></Dialog>
+  <Dialog :modal="true" :visible="isWineNotCorrect" :closable="false"><div><h1>{{t('newWine.cannotSaveWine')}}</h1><h2>{{t('newWine.checkAndRetry')}}</h2><Button :label="t('newWine.closeFailureDialog')" v-on:click="isWineNotCorrect=false"></Button></div></Dialog>
 </template>
 <style scoped>
 #newWine{

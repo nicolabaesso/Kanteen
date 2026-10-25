@@ -5,12 +5,16 @@ import { Wine } from '../types/wine.type';
 import { ref } from 'vue';
 import { UpdateWineInCanteen } from '../../wailsjs/go/main/App'
 import { useWineEditStore } from "../stores/WineStore";
+import {useI18n} from "vue-i18n";
+import FlexibleRating from "../components/FlexibleRating.vue";
+const { t } = useI18n();
+
 
 const wineEditStore = useWineEditStore();
 
 const isWineNotCorrect = ref<boolean>(false);
 
-// Usa 'const' invece di 'let' per i ref in Vue 3
+
 const wine = ref<Wine>(wineEditStore.wineToEdit || {
   ID: '',
   name: '',
@@ -21,21 +25,17 @@ const wine = ref<Wine>(wineEditStore.wineToEdit || {
   quantity: 0
 });
 
-// 1. Rendi la data reattiva con ref()
-// 2. Inizializzala con l'anno del vino (se è in modifica) oppure con l'anno corrente
 const wineDate = ref<Date>(new Date(wine.value.year, 0, 1));
 
-const wineOptions = [
-  { value: 'RED', label: "Rosso" },
-  { value: 'WHITE', label: "Bianco" },
-  { value: 'ROSE', label: "Rosé" }
+const wineOptions=[
+  {value:'RED',label:t('wineInfo.red')},
+  {value:'WHITE',label:t('wineInfo.white')},
+  {value:'ROSE',label:t('wineInfo.rose')}
 ];
 
-// Imposta la data massima all'anno corrente
 const maxDate = new Date();
 
 function saveWine() {
-  // Corretto il controllo sull'anno: blocca solo se è MAGGIORE dell'anno corrente
   if (wine.value.name === '' || !wine.value.type || wineDate.value.getFullYear() > new Date().getFullYear()) {
     isWineNotCorrect.value = true;
     return;
@@ -47,7 +47,6 @@ function saveWine() {
     wineToSave.quantity = 0;
   }
 
-  // Aggiorna l'anno prendendolo dalla variabile reattiva .value
   wineToSave.year = wineDate.value.getFullYear();
 
   console.warn("Vino in salvataggio:", wineToSave);
@@ -56,47 +55,45 @@ function saveWine() {
 </script>
 
 <template>
-  <h1>Aggiungi/Modifica vino</h1>
-  <div id="newWine">
+  <h1>{{t('editWine.title')}}</h1>
+  <div id="editWine">
     <FloatLabel variant="in">
       <InputText id="wineName" :required="true" v-model="wine.name"></InputText>
-      <label for="wineName">Nome</label>
+      <label for="wineName">{{t('editWine.name')}}</label>
     </FloatLabel>
 
-    <label>Tipologia</label>
+    <label>{{t('editWine.type')}}</label>
     <SelectButton v-model="wine.type" :options="wineOptions" option-label="label" option-value="value"></SelectButton>
 
     <FloatLabel variant="in">
-      <!-- Rimosso l'hardcoding al 2025 e usata la variabile maxDate -->
       <DatePicker id="wineYear" v-model="wineDate" view="year" date-format="yy" :max-date="maxDate"></DatePicker>
-      <label for="wineYear">Anno di produzione</label>
+      <label for="wineYear">{{t('editWine.year')}}</label>
     </FloatLabel>
 
-    <label>Valutazione</label>
-    <Rating v-model="wine.ranking"></Rating>
+    <label>{{t('editWine.rating')}}</label>
+    <FlexibleRating v-model="wine.ranking"></FlexibleRating>
 
-    <label>Disponibile in cantina?</label>
-    <ToggleButton v-model="wine.available" onLabel="Sì" off-label="No"></ToggleButton>
+    <label>{{t('editWine.available')}}</label>
+    <ToggleButton v-model="wine.available" :onLabel="t('editWine.yes')" :off-label="t('editWine.no')"></ToggleButton>
 
-    <label>Quantità</label>
-    <!-- Rimosso :default-value che non esiste. Il valore iniziale è dettato da v-model -->
+    <label>{{t('editWine.quantity')}}</label>
     <InputNumber v-model="wine.quantity" :disabled="!wine.available"></InputNumber>
 
-    <Button label="Salva vino" v-on:click="saveWine()"></Button>
+    <Button :label="t('editWine.save')" v-on:click="saveWine()"></Button>
   </div>
 
-  <RouterLink to="/canteen-detail"><Button label="Ritorna alla cantina"></Button></RouterLink>
+  <RouterLink to="/canteen-detail"><Button :label="t('editWine.returnToCanteen')"></Button></RouterLink>
 
   <Dialog :modal="true" :visible="isWineNotCorrect" :closable="false">
     <div>
-      <h1>Impossibile salvare il vino</h1>
-      <h2>Controllare di aver fornito i dati obbligatori (nome, tipologia e un anno valido) e riprovare.</h2>
-      <Button label="Chiudi" v-on:click="isWineNotCorrect = false"></Button>
+      <h1>{{t('editWine.cannotSaveWine')}}</h1>
+      <h2>{{t('editWine.checkAndRetry')}}</h2>
+      <Button :label="t('editWine.closeFailureDialog')" v-on:click="isWineNotCorrect = false"></Button>
     </div>
   </Dialog>
 </template>
 <style scoped>
-#newWine{
+#editWine{
   display: flex;
   flex-direction: column;
   align-items: center;
