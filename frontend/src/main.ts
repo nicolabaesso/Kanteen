@@ -164,6 +164,20 @@ const i18n=createI18n({
               deleteWine:"Elimina vino",
               abort:"Annulla"
             },
+            newWine:{
+              title:"Aggiungi nuovo vino",
+              name:"Nome",
+              type:"Tipologia",
+              year:"Anno di produzione",
+                rating:"Valutazione",
+              available:"Disponibile in cantina?",
+              quantity:"Quantità",
+              save:"Salva vino",
+              returnToCanteen:"Ritorna alla cantina",
+                cannotSaveWine:"Impossibile salvare il vino",
+                checkAndRetry:"Controllare di aver fornito i dati obbligatori (nome e tipologia) e riprovare",
+                closeFailureDialog:"Chiudi"
+            },
             settings:{
                 theme:"Tema",
                 darkTheme:"Scuro",
@@ -175,9 +189,9 @@ const i18n=createI18n({
             wineInfo:{
                 name:"Nome",
                 type:"Tipo",
-                red:"ROSSO",
-                white:"BIANCO",
-                rose:"ROSÈ",
+                red:"Rosso",
+                white:"Bianco",
+                rose:"Rosè",
                 year:"Anno",
                 ranking:"Voto",
                 available:"Disponibile",
@@ -210,6 +224,20 @@ const i18n=createI18n({
                 deleteWine:"Delete wine",
                 abort:"Abort"
             },
+            newWine:{
+                title:"Add new wine",
+                name:"Name",
+                type:"Type",
+                year:"Year",
+                rating:"Rating",
+                available:"Available in canteen?",
+                quantity:"Quantity",
+                save:"Save wine",
+                returnToCanteen:"Return to canteen",
+                cannotSaveWine:"Cannot save wine",
+                checkAndRetry:"Check the mandatory data (name and type), then retry",
+                closeFailureDialog:"Close"
+            },
             settings:{
                 theme:"Theme",
                 darkTheme:"Dark",
@@ -221,9 +249,9 @@ const i18n=createI18n({
             wineInfo:{
                 name:"Name",
                 type:"Type",
-                red:"RED",
-                white:"WHITE",
-                rose:"ROSE",
+                red:"Red",
+                white:"White",
+                rose:"Rose",
                 year:"Year",
                 ranking:"Ranking",
                 available:"Available",

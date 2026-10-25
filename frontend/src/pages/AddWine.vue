@@ -5,6 +5,8 @@ import { Wine } from '../types/wine.type';
 import { ref, Ref } from 'vue';
 import {SaveWineToCanteen} from '../../wailsjs/go/main/App'
 import FlexibleRating from "../components/FlexibleRating.vue";
+import {useI18n} from "vue-i18n";
+const { t } = useI18n();
 
 let isWineNotCorrect:Ref<boolean, boolean>=ref<boolean>(false);
 
@@ -20,9 +22,9 @@ let wine:Ref<Wine>=ref<Wine>({
 let wineDate:Date=new Date();
 
 const wineOptions=[
-    {value:'RED',label:"Rosso"},
-    {value:'WHITE',label:"Bianco"},
-    {value:'ROSE',label:"Rosé"}
+    {value:'RED',label:t('wineInfo.red')},
+    {value:'WHITE',label:t('wineInfo.white')},
+    {value:'ROSE',label:t('wineInfo.rose')}
 ]
 
 function saveWine(){
@@ -42,33 +44,33 @@ function saveWine(){
 
 </script>
 <template>
-  <h1>Aggiungi nuovo vino</h1>
+  <h1>{{t('newWine.title')}}</h1>
   <div id="newWine">
     
       <FloatLabel variant="in">
         <InputText id="wineName" :required="true" v-model="wine.name"></InputText>
-        <label for="wineName">Nome</label>
+        <label for="wineName">{{t('newWine.name')}}</label>
       </FloatLabel>
     
-      <label>Tipologia</label>
+      <label>{{t('newWine.type')}}</label>
       <SelectButton v-model="wine.type" :options="wineOptions" option-label="label" option-value="value"></SelectButton>
       <FloatLabel variant="in">
         <DatePicker id="wineYear" v-model="wineDate" view="year" date-format="yy" :max-date="new Date(new Date().setFullYear(2025))"></DatePicker>
-        <label for="wineYear">Anno di produzione</label>
+        <label for="wineYear">{{t('newWine.year')}}</label>
       </FloatLabel>
       
       
-      <label>Valutazione</label>
+      <label>{{t('newWine.rating')}}</label>
       <FlexibleRating v-model="wine.ranking"></FlexibleRating>
-      <label>Disponibile in cantina?</label>
+      <label>{{t('newWine.available')}}</label>
       <ToggleButton v-model="wine.available" onLabel="Sì" off-label="No"></ToggleButton>
-      <label>Quantità</label>
+      <label>{{t('newWine.quantity')}}</label>
       <InputNumber v-model="wine.quantity" :disabled="!wine.available" :default-value="0"></InputNumber>
     
-    <Button label="Salva vino" v-on:click="saveWine()"></Button>
+    <Button :label="t('newWine.save')" v-on:click="saveWine()"></Button>
   </div>
-  <RouterLink to="/canteen-detail"><Button label="Ritorna alla cantina"></Button></RouterLink>
-  <Dialog :modal="true" :visible="isWineNotCorrect" :closable="false"><div><h1>Impossibile salvare il vino</h1><h2>Controllare di aver fornito i dati obligatori (nome e tipologia) e riprovare</h2><Button label="Chiudi" v-on:click="isWineNotCorrect=false"></Button></div></Dialog>
+  <RouterLink to="/canteen-detail"><Button :label="t('newWine.returnToCanteen')"></Button></RouterLink>
+  <Dialog :modal="true" :visible="isWineNotCorrect" :closable="false"><div><h1>{{t('newWine.cannotSaveWine')}}</h1><h2>{{t('newWine.checkAndRetry')}}</h2><Button label="Chiudi" v-on:click="isWineNotCorrect=false"></Button></div></Dialog>
 </template>
 <style scoped>
 #newWine{
