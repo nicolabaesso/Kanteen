@@ -50,13 +50,19 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Kanteen-${{ runner.os }}
-          path: build/bin/*
+          path: dist-release/*
 
   release:
     needs: build
     if: ${{ inputs.create_release }}
     runs-on: ubuntu-24.04
     steps:
+      - name: Validate release tag
+        if: ${{ inputs.tag_name == '' }}
+        run: |
+          echo "Error: must provide a tag name if create_release is true."
+          exit 1
+
       - name: Download all artifacts
         uses: actions/download-artifact@v4
         with:
@@ -66,5 +72,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag_name }}
-          files: artifacts/**/*
+          files: |
+            artifacts/**/*.zip
+            artifacts/**/*.tar.gz
           generate_release_notes: true
