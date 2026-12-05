@@ -45,6 +45,27 @@ jobs:
         with:
           build-name: 'Kanteen'
           build-platform: ${{ matrix.build.platform }}
+      - name: Package artifact
+        shell: bash
+        run: |
+          mkdir -p dist-release
+          ls -la build/bin || true
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            powershell -NoProfile -Command "
+              \$first = Get-ChildItem -Path 'build/bin' -File | Select-Object -First 1;
+              \$tmpExe = Join-Path \$env:RUNNER_TEMP 'Kanteen-windows-amd64.exe';
+              Copy-Item \$first.FullName -Destination \$tmpExe -Force;
+              Compress-Archive -Path \$tmpExe -DestinationPath 'dist-release/Kanteen-windows-amd64.zip' -Force
+            "
+          elif [ "${{ runner.os }}" = "macOS" ]; then
+            if [ -d "build/bin/Kanteen.app" ]; then
+              zip -r dist-release/Kanteen-darwin-universal.zip build/bin/Kanteen.app
+            else
+              zip -r dist-release/Kanteen-darwin-universal.zip build/bin
+            fi
+          else
+            tar -czf dist-release/Kanteen-linux-amd64.tar.gz -C build/bin .
+          fi
 
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
