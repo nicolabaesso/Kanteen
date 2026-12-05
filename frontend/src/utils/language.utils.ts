@@ -1,25 +1,41 @@
-import {LanguageType} from "../types/language.type";
-import {useI18n} from "vue-i18n";
+import { Composer } from "vue-i18n";
+import { LanguageType } from "../types/language.type";
 
-export function useLanguage() {
-    const {locale} = useI18n();
+const STORAGE_KEY = "language";
 
-    const setLanguage = (language: LanguageType | 'system') => {
-        if(language==='system'){
-            locale.value=navigator.language;
+export class LanguageUtils {
+    private static localeRef: Composer["locale"];
+
+    constructor(localeRef: Composer["locale"]) {
+        LanguageUtils.localeRef = localeRef;
+    }
+
+    public static setLanguage = (language: LanguageType | "system"): void => {
+        const resolvedLanguage =
+            language === "system" ? this.resolveSystemLanguage() : language;
+
+        this.localeRef.value = resolvedLanguage;
+        localStorage.setItem(STORAGE_KEY, resolvedLanguage);
+    };
+
+    public static getLanguage = (): string => {
+        return this.localeRef.value;
+    };
+
+    public static initLanguage = (fallback: LanguageType = "en"): void => {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            this.localeRef.value = saved;
+            return;
         }
-        else{
-            locale.value=language
+        this.setLanguage("system");
+        if (!this.localeRef.value) {
+            this.localeRef.value = fallback;
         }
-        localStorage.setItem('language', locale.value);
-    }
+    };
 
-    const getLanguage = () => {
-        return locale.value;
-    }
-
-    return {
-        setLanguage,
-        getLanguage
-    }
+    private static resolveSystemLanguage = (): string => {
+        const browserLang = navigator.language || "en";
+        return browserLang.split("-")[0];
+    };
 }

@@ -4,11 +4,11 @@ import {CheckCanteenFile} from '../../wailsjs/go/main/App'
 import {Button, Dialog, Select, SelectChangeEvent} from 'primevue';
 import {ThemeModeUtils} from "../utils/theme-mode.utils";
 import {useI18n} from "vue-i18n";
-import {useLanguage} from "../utils/language.utils";
+import {LanguageUtils} from "../utils/language.utils";
 import {LanguageType} from "../types/language.type";
-const { t } = useI18n();
-const {setLanguage} = useLanguage();
-
+const { t, locale } = useI18n();
+new LanguageUtils(locale);
+LanguageUtils.initLanguage();
 let isCanteenFilePresent:Ref<boolean, boolean>=ref<boolean>(false);
 
 let isSettingOpen:Ref<boolean, boolean>=ref<boolean>(false);
@@ -17,7 +17,7 @@ onBeforeMount(async ()=>{
   isCanteenFilePresent.value = await CheckCanteenFile();
 })
 const selectedTheme = ref(ThemeModeUtils.getTheme());
-const selectedLanguage = ref('en');
+const selectedLanguage = ref(LanguageUtils.getLanguage());
 const appTheme=computed(()=>
   [
     {value:'system',label:t('settings.systemTheme')},
@@ -38,7 +38,7 @@ function setAppTheme(theme:string){
 }
 
 function setAppLanguage(language:string){
-  setLanguage(language as LanguageType);
+  LanguageUtils.setLanguage(language as LanguageType);
   selectedLanguage.value=language as LanguageType;
 }
 
