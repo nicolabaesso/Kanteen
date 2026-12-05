@@ -45,27 +45,34 @@ jobs:
         with:
           build-name: 'Kanteen'
           build-platform: ${{ matrix.build.platform }}
-      - name: Package artifact
+
+      - name: Extract and prepare binaries
         shell: bash
         run: |
-          mkdir -p dist-release
-          ls -la build/bin || true
+          mkdir -p dist-release extracted
+          find build/bin -name "*.zip" -exec unzip -o {} -d extracted \;
+          find build/bin -maxdepth 1 -type f ! -name "*.zip" -exec cp {} extracted/ \;
+
           if [ "${{ runner.os }}" = "Windows" ]; then
-            powershell -NoProfile -Command "
-              \$first = Get-ChildItem -Path 'build/bin' -File | Select-Object -First 1;
-              \$tmpExe = Join-Path \$env:RUNNER_TEMP 'Kanteen-windows-amd64.exe';
-              Copy-Item \$first.FullName -Destination \$tmpExe -Force;
-              Compress-Archive -Path \$tmpExe -DestinationPath 'dist-release/Kanteen-windows-amd64.zip' -Force
-            "
+            exe_file=$(find extracted -type f ! -name "*.zip" | head -n 1)
+            cp "$exe_file" "dist-release/Kanteen-windows-amd64.exe"
           elif [ "${{ runner.os }}" = "macOS" ]; then
-            if [ -d "build/bin/Kanteen.app" ]; then
-              zip -r dist-release/Kanteen-darwin-universal.zip build/bin/Kanteen.app
+            app_bin=$(find build/bin extracted -path "*.app/Contents/MacOS/*" -type f | head -n 1)
+            if [ -n "$app_bin" ]; then
+              cp "$app_bin" "dist-release/Kanteen-darwin-universal"
+              chmod +x "dist-release/Kanteen-darwin-universal"
             else
-              zip -r dist-release/Kanteen-darwin-universal.zip build/bin
+              bin_file=$(find extracted -type f ! -name "*.zip" | head -n 1)
+              cp "$bin_file" "dist-release/Kanteen-darwin-universal"
+              chmod +x "dist-release/Kanteen-darwin-universal"
             fi
           else
-            tar -czf dist-release/Kanteen-linux-amd64.tar.gz -C build/bin .
+            bin_file=$(find extracted -type f ! -name "*.zip" | head -n 1)
+            cp "$bin_file" "dist-release/Kanteen-linux-amd64"
+            chmod +x "dist-release/Kanteen-linux-amd64"
           fi
+
+          ls -la dist-release
 
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
@@ -94,6 +101,7 @@ jobs:
         with:
           tag_name: ${{ inputs.tag_name }}
           files: |
-            artifacts/**/*.zip
-            artifacts/**/*.tar.gz
+            artifacts/**/Kanteen-windows-amd64.exe
+            artifacts/**/Kanteen-linux-amd64
+            artifacts/**/Kanteen-darwin-universal
           generate_release_notes: true
