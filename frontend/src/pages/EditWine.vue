@@ -1,12 +1,13 @@
 <script lang="ts" setup>
-import { Button, DatePicker, Dialog, FloatLabel, InputNumber, InputText, Rating, SelectButton, ToggleButton } from 'primevue';
-import { RouterLink } from 'vue-router';
-import { Wine } from '../types/wine.type';
-import { ref } from 'vue';
-import { UpdateWineInCanteen } from '../../wailsjs/go/main/App'
-import { useWineEditStore } from "../stores/WineStore";
+import {Button, DatePicker, Dialog, FloatLabel, InputNumber, InputText, SelectButton, ToggleButton} from 'primevue';
+import {RouterLink} from 'vue-router';
+import {Wine, WineTypes} from '../../bindings/kanteen/models';
+import {ref} from 'vue';
+import {UpdateWineInCanteen} from '../../bindings/kanteen/appservice'
+import {useWineEditStore} from "../stores/WineStore";
 import {useI18n} from "vue-i18n";
 import FlexibleRating from "../components/FlexibleRating.vue";
+
 const { t } = useI18n();
 
 
@@ -18,7 +19,7 @@ const isWineNotCorrect = ref<boolean>(false);
 const wine = ref<Wine>(wineEditStore.wineToEdit || {
   ID: '',
   name: '',
-  type: '',
+  type: WineTypes.None,
   year: new Date().getFullYear(),
   ranking: 0,
   available: false,

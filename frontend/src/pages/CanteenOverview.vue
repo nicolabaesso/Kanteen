@@ -1,12 +1,12 @@
 <script lang="ts" setup>
-import { onBeforeMount, ref, Ref } from 'vue';
-import {DeleteWine, ReadCanteenFile} from '../../wailsjs/go/main/App'
-import { Button, Column, DataTable, Dialog, ProgressSpinner, Rating, Tag, ToggleSwitch } from 'primevue';
-import { Canteen } from '../types/canteen.type';
-import { Wine, WineTypes } from '../types/wine.type';
-import { useWineEditStore } from '../stores/WineStore';
+import {onBeforeMount, ref, Ref} from 'vue';
+import {DeleteWine, ReadCanteenFile} from '../../bindings/kanteen/appservice'
+import {Button, Column, DataTable, Dialog, ProgressSpinner, Tag, ToggleSwitch} from 'primevue';
+import {Canteen, Wine, WineTypes} from '../../bindings/kanteen/models';
+import {useWineEditStore} from '../stores/WineStore';
 import {useI18n} from "vue-i18n";
 import FlexibleRating from '../components/FlexibleRating.vue';
+
 const { t } = useI18n();
 const wineEditStore = useWineEditStore();
 
@@ -19,14 +19,14 @@ let isWineAboutToGetDeleted:Ref<boolean, boolean>=ref<boolean>(false);
 let wineToDelete:Ref<Wine,Wine>=ref<Wine>({
   ID: '',
   name: '',
-  type: '',
+  type: WineTypes.None,
   year: 0,
   ranking: 0,
   available: false,
   quantity: 0
 });
 onBeforeMount(()=>{
-  ReadCanteenFile().then((canteenData)=>{
+  ReadCanteenFile().then((canteenData:string)=>{
     canteenInfo=ref<Canteen>(JSON.parse(canteenData) as Canteen);
     console.warn(canteenInfo.value);
     console.warn(canteenInfo.value.wines);
@@ -76,7 +76,7 @@ function abortDeletion(){
   wineToDelete.value={
     ID: '',
     name: '',
-    type: '',
+    type: WineTypes.None,
     year: 0,
     ranking: 0,
     available: false,

@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import {computed, onBeforeMount, ref, Ref} from 'vue'
-import {CheckCanteenFile} from '../../wailsjs/go/main/App'
+import {CheckCanteenFile} from '../../bindings/kanteen/appservice'
 import {Button, Dialog, Select, SelectChangeEvent} from 'primevue';
 import {ThemeModeUtils} from "../utils/theme-mode.utils";
 import {useI18n} from "vue-i18n";

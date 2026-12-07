@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia';
-import { main } from "../../wailsjs/go/models";
-import {Wine} from "../types/wine.type";
+import {Wine} from "../../bindings/kanteen/models";
 
 export const useWineEditStore = defineStore('editWine', {
   state: () => ({

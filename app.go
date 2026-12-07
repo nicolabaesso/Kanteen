@@ -7,13 +7,21 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-
+    "github.com/wailsapp/wails/v3/pkg/application"
 	"github.com/google/uuid"
 )
 
-// App struct
-type App struct {
-	ctx context.Context
+type AppService struct{
+    ctx context.Context
+}
+
+func NewAppService(app *application.App) *AppService{
+    return &AppService{}
+}
+
+func (s *AppService) ServiceStartup(ctx context.Context, options application.ServiceOptions) error {
+    s.ctx = ctx
+    return nil
 }
 
 type Canteen struct {
@@ -40,24 +48,13 @@ const (
 	None  WineTypes = ""
 )
 
-// NewApp creates a new App application struct
-func NewApp() *App {
-	return &App{}
-}
-
-// startup is called when the app starts. The context is saved
-// so we can call the runtime methods
-func (a *App) startup(ctx context.Context) {
-	a.ctx = ctx
-}
-
 // Greet returns a greeting for the given name
-func (a *App) Greet(name string) string {
+func (a *AppService) Greet(name string) string {
 	return fmt.Sprintf("Hello %s, It's show time!", name)
 }
 
 // CheckCanteenFile tells if there is the Canteen File
-func (a *App) CheckCanteenFile() bool {
+func (a *AppService) CheckCanteenFile() bool {
 	path, pathErr := os.UserHomeDir()
 	if pathErr != nil {
 		fmt.Println("Error while reading user home dir\n")
@@ -79,7 +76,7 @@ func (a *App) CheckCanteenFile() bool {
 	return found
 }
 
-func (a *App) CreateNewCanteenFile(newCanteenData []byte) bool {
+func (a *AppService) CreateNewCanteenFile(newCanteenData []byte) bool {
 	path, pathErr := os.UserHomeDir()
 	if pathErr != nil {
 		fmt.Println("Error while reading user home dir\n")
@@ -107,7 +104,7 @@ func (a *App) CreateNewCanteenFile(newCanteenData []byte) bool {
 	return created
 }
 
-func (a *App) ReadCanteenFile() (string, error) {
+func (a *AppService) ReadCanteenFile() (string, error) {
 	fmt.Println("Reading canteen file")
 	path, pathErr := os.UserHomeDir()
 	if pathErr != nil {
@@ -122,7 +119,13 @@ func (a *App) ReadCanteenFile() (string, error) {
 	return string(fileContent), nil
 }
 
-func (a *App) SaveWineToCanteen(newWine Wine) error {
+func (a *AppService) GetCanteen() (Canteen){
+    return Canteen{
+    		Wines: []Wine{},
+    	}
+}
+
+func (a *AppService) SaveWineToCanteen(newWine Wine) error {
 	newWine.ID = uuid.New().String()
 	currentCanteen := Canteen{
 		Name:  "Placeholder canteen",
@@ -153,7 +156,7 @@ func (a *App) SaveWineToCanteen(newWine Wine) error {
 	return nil
 }
 
-func (a *App) UpdateWineInCanteen(updatedWine Wine) error {
+func (a *AppService) UpdateWineInCanteen(updatedWine Wine) error {
     content, err := a.ReadCanteenFile()
     if err != nil {
         return err
@@ -198,7 +201,7 @@ func (a *App) UpdateWineInCanteen(updatedWine Wine) error {
     return nil
 }
 
-func (a *App) DeleteWine(wineList []Wine, wineToDelete Wine) (bool, error) {
+func (a *AppService) DeleteWine(wineList []Wine, wineToDelete Wine) (bool, error) {
 	currentCanteen := Canteen{
 		Name:  "Placeholder canteen",
 		Wines: []Wine{},
