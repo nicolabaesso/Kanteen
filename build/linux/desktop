@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=Kanteen
+Comment=A cool canteen manager
+# The Exec line includes %u to pass the URL to the application
+Exec=/usr/local/bin/Kanteen %u
+Terminal=false
+Type=Application
+Icon=Kanteen
+Categories=Utility;
+StartupWMClass=Kanteen
+
+ 

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { Button, InputText, FloatLabel, Dialog, ProgressSpinner } from 'primevue';
 import { Ref, ref } from 'vue';
-import { CreateNewCanteenFile } from '../../wailsjs/go/main/App'
+import { CreateNewCanteenFile } from '../../bindings/kanteen/appservice'
 import {useI18n} from "vue-i18n";
 const { t } = useI18n();
 
@@ -12,7 +12,7 @@ let canteenName: string='';
 async function changeDialogVisibility(){
   isDialogVisible.value=true;
   const jsonObject={ name: canteenName }
-  const creationResponse = await CreateNewCanteenFile(Array.from(new TextEncoder().encode(JSON.stringify(jsonObject))));
+  const creationResponse = await CreateNewCanteenFile(JSON.stringify(jsonObject));
   if(creationResponse){
     isDialogVisible.value=false;
     confirmDialogVisible.value=true;

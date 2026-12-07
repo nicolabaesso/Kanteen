@@ -1,11 +1,12 @@
 <script lang="ts" setup>
-import { Button, Card, DatePicker, Dialog, FloatLabel, InputNumber, InputText, Rating, Select, SelectButton, ToggleButton } from 'primevue';
-import { RouterLink } from 'vue-router';
-import { Wine } from '../types/wine.type';
-import { ref, Ref } from 'vue';
-import {SaveWineToCanteen} from '../../wailsjs/go/main/App'
+import {Button, DatePicker, Dialog, FloatLabel, InputNumber, InputText, SelectButton, ToggleButton} from 'primevue';
+import {RouterLink} from 'vue-router';
+import {Wine, WineTypes} from '../../bindings/kanteen/models';
+import {ref, Ref} from 'vue';
+import {SaveWineToCanteen} from '../../bindings/kanteen/appservice'
 import FlexibleRating from "../components/FlexibleRating.vue";
 import {useI18n} from "vue-i18n";
+
 const { t } = useI18n();
 
 let isWineNotCorrect:Ref<boolean, boolean>=ref<boolean>(false);
@@ -13,7 +14,7 @@ let isWineNotCorrect:Ref<boolean, boolean>=ref<boolean>(false);
 let wine:Ref<Wine>=ref<Wine>({
     ID: '',
     name: '',
-    type: '',
+    type: WineTypes.None,
     year: new Date().getFullYear(),
     ranking: 0,
     available: false,
