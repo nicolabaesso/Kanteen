@@ -39,6 +39,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Go (macOS)
+        if: runner.os == 'macOS'
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
       - name: Install Linux Wails v3 dependencies
         if: runner.os == 'Linux'
         shell: bash
