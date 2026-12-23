@@ -56,29 +56,46 @@ jobs:
       - name: Extract and prepare binaries
         shell: bash
         run: |
+          set -euo pipefail
           mkdir -p dist-release extracted
-          find build/bin -name "*.zip" -exec unzip -o {} -d extracted \;
-          find build/bin -maxdepth 1 -type f ! -name "*.zip" -exec cp {} extracted/ \;
-
-          if [ "${{ runner.os }}" = "Windows" ]; then
-            exe_file=$(find extracted -type f ! -name "*.zip" | head -n 1)
-            cp "$exe_file" "dist-release/Kanteen-windows-amd64.exe"
-          elif [ "${{ runner.os }}" = "macOS" ]; then
-            app_bin=$(find build/bin extracted -path "*.app/Contents/MacOS/*" -type f | head -n 1)
-            if [ -n "$app_bin" ]; then
-              cp "$app_bin" "dist-release/Kanteen-darwin-universal"
-              chmod +x "dist-release/Kanteen-darwin-universal"
-            else
-              bin_file=$(find extracted -type f ! -name "*.zip" | head -n 1)
-              cp "$bin_file" "dist-release/Kanteen-darwin-universal"
-              chmod +x "dist-release/Kanteen-darwin-universal"
+          
+          # Cerca sia in build/bin che in bin (output nativo Wails 3)
+          found_any=0
+          for dir in build/bin bin; do
+            if [ -d "$dir" ]; then
+              found_any=1
+              find "$dir" -name "*.zip" -exec unzip -o {} -d extracted \;
+              find "$dir" -maxdepth 1 -type f ! -name "*.zip" -exec cp {} extracted/ \;
             fi
-          else
-            bin_file=$(find extracted -type f ! -name "*.zip" | head -n 1)
-            cp "$bin_file" "dist-release/Kanteen-linux-amd64"
-            chmod +x "dist-release/Kanteen-linux-amd64"
+          done
+          
+          if [ "$found_any" -eq 0 ]; then
+            echo "Nessuna cartella build/bin o bin trovata; debug workspace:"
+            ls -la .
+            find . -maxdepth 3 -name "Kanteen*" 2>/dev/null || true
+            exit 1
           fi
-
+          
+          target="dist-release/${{ matrix.build.artifact_name }}"
+          
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            exe_file=$(find extracted -type f -name "*.exe" | head -n 1)
+            cp "$exe_file" "$target"
+          elif [ "${{ runner.os }}" = "macOS" ]; then
+            app_bin=$(find extracted -path "*.app/Contents/MacOS/*" -type f | head -n 1)
+            if [ -n "$app_bin" ]; then
+              cp "$app_bin" "$target"
+            else
+              bin_file=$(find extracted -type f ! -name "*.zip" ! -name "*.DS_Store" | head -n 1)
+              cp "$bin_file" "$target"
+            fi
+            chmod +x "$target"
+          else
+            bin_file=$(find extracted -type f ! -name "*.zip" ! -name "*.DS_Store" | head -n 1)
+            cp "$bin_file" "$target"
+            chmod +x "$target"
+          fi
+          
           ls -la dist-release
 
       - name: Upload Build Artifacts
