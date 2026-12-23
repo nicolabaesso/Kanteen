@@ -39,6 +39,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Expose wails3 in PATH
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          go build -o "$RUNNER_TEMP/bin/wails3$(go env GOEXE)" github.com/wailsapp/wails/v3/cmd/wails3
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
       - name: Build wails
         uses: host-uk/build@v4
         id: build
